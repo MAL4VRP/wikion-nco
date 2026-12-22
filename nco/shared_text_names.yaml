@@ -1,0 +1,4 @@
+# Names that hold a digit and may stand in the hand-written text of a shared page (4.10): exact strings, each matched as
+# a whole word. The digit rule bans every other digit. A name is added here, by a rules pull request, together with the
+# page that needs it; the list starts empty.
+names: []

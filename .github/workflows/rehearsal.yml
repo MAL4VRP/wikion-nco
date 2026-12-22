@@ -1,0 +1,42 @@
+name: rehearsal
+
+# Runs the workflow regenerate-derived's own commands on a throwaway copy (tests/tools/test_regenerate_rehearsal.py).
+# It starts only when a change touches something that workflow relies on; the same list of paths is read by
+# tools/rehearsal_needed.py, which tools/check_all.sh asks.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rehearsal-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - ".github/workflows/regenerate-derived.yml"
+      - ".github/workflows/rehearsal.yml"
+      - "tools/**"
+      - "nco/tools/**"
+      - "nco/__init__.py"
+      - "core/tools/**"
+      - "nco/vocabulary.yaml"
+      - "tests/check_docs.sh"
+      - "tests/tools/test_regenerate_rehearsal.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".rumdl.toml"
+      - "wikion.yaml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: Rehearse the rebuild
+        run: REHEARSAL=1 uv run --no-project --with pytest --with pyyaml python -m pytest tests/tools/test_regenerate_rehearsal.py

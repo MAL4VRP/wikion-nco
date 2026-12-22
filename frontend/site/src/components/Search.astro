@@ -1,0 +1,49 @@
+---
+import '../styles/search.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="search" data-base={base}>
+  <input type="search" placeholder="Search the wiki   ( / )" aria-label="Search the wiki" autocomplete="off" spellcheck="false" />
+  <div class="results" hidden></div>
+</div>
+<script is:inline>
+  (() => {
+    const box = document.querySelector('.search');
+    const input = box.querySelector('input');
+    const out = box.querySelector('.results');
+    const base = box.dataset.base;
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    let pf = null, timer = 0, seq = 0;
+    // The index is made by `npm run build` (Pagefind, after Astro); `astro dev` has none.
+    const load = () => (pf ??= import(`${base}/pagefind/pagefind.js`).then(async (m) => { await m.options({ baseUrl: base + '/' }); return m; }).catch(() => null));
+    async function run(q) {
+      const mine = ++seq;
+      if (!q.trim()) { out.hidden = true; return; }
+      const p = await load();
+      if (!p) { out.innerHTML = '<p class="none">Search needs a built site (npm run build).</p>'; out.hidden = false; return; }
+      let found, hits;
+      try {
+        found = await p.search(q);
+        hits = await Promise.all(found.results.slice(0, 8).map((r) => r.data()));
+      } catch (e) { out.innerHTML = `<p class="none">Search failed: ${esc(e.message ?? e)}</p>`; out.hidden = false; return; }
+      if (mine !== seq) return;
+      out.innerHTML = hits.length
+        ? hits.map((h) => `<a class="hit" href="${h.url}"><b>${esc(h.meta.title ?? h.url)}</b><span>${h.excerpt}</span></a>`).join('')
+          + (found.results.length > 8 ? `<p class="more">${found.results.length - 8} more results, narrow the search</p>` : '')
+        : '<p class="none">No page matches.</p>';
+      out.dataset.count = String(found.results.length);
+      out.hidden = false;
+    }
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => run(input.value), 120); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { out.hidden = true; input.blur(); }
+      if (e.key === 'Enter') { const first = out.querySelector('a.hit'); if (first) location.href = first.href; }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); input.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!box.contains(e.target)) out.hidden = true; });
+    const q = new URLSearchParams(location.search).get('q');      // /?q=pointer opens the results, so a search can be shared
+    if (q) { input.value = q; run(q); }
+  })();
+</script>

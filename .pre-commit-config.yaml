@@ -1,0 +1,9 @@
+# Optional local hook: fix lint and format before committing. CI stays the gate.
+# Enable once with `uvx pre-commit install`; the ruff version matches the uv environment (pyproject.toml).
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format

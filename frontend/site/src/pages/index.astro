@@ -1,0 +1,44 @@
+---
+import Views from '../layouts/Views.astro';
+import { defaultPaperKey, paperKeys } from '../lib/papers';
+import data from '../data/data.json';
+import { tabs } from '../views/views.tabs.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+declare const __SITE_REPO__: string;
+// One card per tab of More views, in the tabs' order; the text is the tab's own description line.
+const viewTabs = Object.entries(tabs(data, base, null)).map(([name, t]) => ({ name, ask: (t as { ask: string }).ask }));
+const cards = [
+  ['Explorer', '/explorer/', 'Filter the processed papers by method, library or dataset, problem, solver role, training, trust and code. Each row shows its trust and how many results we reproduced.'],
+  ...(defaultPaperKey ? [['Papers', `/papers/${defaultPaperKey}/`, "One paper's text next to its network graph and code. Click a decomposition box to see the modules and lines that implement it; pick any processed paper from the list on the page."]] : []),
+  ['Coverage', '/coverage/', 'For every paper: official code, trained weights, validation data, our code, reproduced rows, status, who generated and verified it, and open issues. Plus the checks the wiki runs.'],
+  ['Wiki', '/wiki/', 'Every page of the wiki: papers, methods, components and problems, with search.'],
+];
+---
+<Views title="Home" here="home">
+  <section class="hero"><h1>Neural combinatorial optimization, compared part by part.</h1>
+  <p>A wiki written by AI agents from the papers. It breaks papers into the same parts and aims to reimplement each model in PyTorch.</p>
+  <p><a href={`${__SITE_REPO__}/blob/main/README.md`}>How it is made, what to trust, and how to add your paper</a></p></section>
+  <h3 style="margin:18px 0 8px">How the papers connect</h3>
+  <div class="chips" id="domains" style="margin:0 auto 6px;max-width:820px"></div>
+  <div class="chips" id="graph-options" style="margin:0 auto 6px;max-width:820px"></div>
+  <div class="legend" style="margin:0 auto 8px;max-width:820px"><span><i style="background:var(--g-paper)"></i>paper</span><span><i style="background:var(--g-problem)"></i>problem it solves</span><span><i style="background:var(--g-role)"></i>solver role</span><span id="leg-lib" hidden><i class="sq" style="background:var(--g-lib);border-radius:0"></i>library or benchmark (dashed lines to its problems)</span><span id="leg-listed-lib" hidden><i class="sq" style="background:var(--card);border:2px dashed var(--g-lib);border-radius:0;box-sizing:border-box"></i>listed library or benchmark, no page yet</span><span id="leg-listed" hidden><i style="background:var(--card);box-shadow:0 0 0 2px var(--c3)"></i>listed paper, no page yet (thick green ring: no block page missing; thin dashed ring: some still missing)</span></div>
+  <div class="panel graph" style="max-width:820px;margin:0 auto"><svg id="g" width="100%" style="display:block"></svg></div>
+  <p class="msg" style="max-width:820px;margin:8px auto 0">Papers, the problems they solve and the role of their solver. Hover for definitions, click a paper, or a problem that has a page, to open it, drag to rearrange. Libraries and benchmarks are squares with dashed lines to the problems they name.</p>
+  <p class="note" style="max-width:820px;margin:6px auto 0">Coverage is early: one model has a full page and code, one library has a full page, and other papers and libraries are listed with a link and tags.</p>
+  <div class="entries" style="margin-top:34px">
+    {cards.map(([t, h, d]) => <a class="entry" href={`${base}${h}`} data-paper-link={t === 'Papers' ? '' : undefined} data-keys={t === 'Papers' ? [...paperKeys].join(',') : undefined}><div class="h">{t}</div><div class="t">{d}</div></a>)}
+  </div>
+  <div class="stats" id="stats" style="margin-top:34px"></div>
+  <div id="queue"></div>
+  <h3 style="margin:34px 0 8px">More views</h3>
+  <div class="entries" id="more-views">
+    {viewTabs.map((v) => <a class="entry" href={`${base}/views/#${encodeURIComponent(v.name)}`}><div class="h">{v.name}</div><div class="t">{v.ask}</div></a>)}
+  </div>
+  <p class="note">Every number is counted by a script from the wiki; none is typed in. Graph edges are drawn wherever a paper has that problem or role; a problem's page is the one the wiki's problem index lists for its tag.</p>
+</Views>
+<script>
+  import D from '../data/data.json';
+  import tips from '../data/tips.json';
+  import { mountHome } from '../views/home.js';
+  mountHome(D, tips, import.meta.env.BASE_URL.replace(/\/$/, ''), { document, location, history });
+</script>

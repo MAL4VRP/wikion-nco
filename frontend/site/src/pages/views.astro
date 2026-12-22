@@ -1,0 +1,15 @@
+---
+import Views from '../layouts/Views.astro';
+---
+<Views title="More views" here="views" heading="More views" sub="Every part of the wiki, drawn from the data it states.">
+  <div class="sel" id="sel"></div><div class="ask" id="ask"></div><div id="out"></div>
+</Views>
+<script>
+  import D from '../data/data.json';
+  import renderMathInElement from 'katex/dist/contrib/auto-render.mjs';
+  import { tabs } from '../views/views.tabs.js';
+  import { runTabs } from '../views/runner.js';
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const math = (el) => renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+  runTabs({ defer: (fn: () => void) => (document.readyState === 'complete' ? fn() : window.addEventListener('load', fn)), V: tabs(D, base, document, math), document, location, history, math });
+</script>

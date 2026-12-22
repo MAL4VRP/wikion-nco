@@ -1,0 +1,4 @@
+# Generated from the wiki and the code by tools/build_data.sh; never committed (CI generates them before every build).
+/site/src/data/*.json
+/model-data/
+/.data.lock

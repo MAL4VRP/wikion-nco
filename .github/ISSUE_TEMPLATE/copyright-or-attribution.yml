@@ -1,0 +1,53 @@
+name: Copyright or attribution concern
+description: Something here uses your work, or a source you know, without the right credit or permission.
+title: "Copyright or attribution: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is visible to everyone who can see the repository.** Do not include private information, contracts or
+        personal contact details. To report privately, use "Report a vulnerability"
+        under the Security tab if it is shown, and say it is a copyright or credit concern; if it is not, open an issue that
+        says only that you want to be contacted privately. What happens
+        next is in `RIGHTS.md`, "Reporting a problem".
+  - type: input
+    id: where
+    attributes:
+      label: Page, file or line
+      description: A path or a link in this repository or its site.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: The work concerned
+      description: Title and a public link (paper, repository, figure, table).
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to that work
+      options:
+        - I hold rights in it, or act for who does
+        - I am an author of it
+        - Neither; I noticed the problem
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: What you ask for
+      options:
+        - Correct or add credit
+        - Change the text or code
+        - Remove it
+        - Not sure
+    validations:
+      required: true

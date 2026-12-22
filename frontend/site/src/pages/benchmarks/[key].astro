@@ -1,0 +1,21 @@
+---
+// A processed benchmark or library: its wiki page with a summary above it, in the same layout as a paper page.
+import { getCollection, render } from 'astro:content';
+import Paper from '../../layouts/Paper.astro';
+import data from '../../data/data.json';
+import BenchmarkGlance from '../../components/BenchmarkGlance.astro';
+import { benchmarkKeyOf } from '../../lib/papers';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('wiki');
+  return entries.flatMap((entry) => { const key = benchmarkKeyOf(entry); return key ? [{ params: { key }, props: { entry, key } }] : []; });
+}
+
+const { entry, key } = Astro.props;
+const { Content, headings } = await render(entry);
+const keys = (await getCollection('wiki')).map(benchmarkKeyOf).filter(Boolean).sort();
+---
+<Paper entry={entry} headings={headings} keys={keys} kind="benchmark" hasProblems={!!data.benchmarks.find((b: { key: string }) => b.key === key)?.problems.length}>
+  <BenchmarkGlance slot="before" benchmark={key} />
+  <Content />
+</Paper>

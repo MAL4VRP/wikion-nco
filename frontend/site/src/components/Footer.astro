@@ -1,0 +1,21 @@
+---
+// The footer of every page: what the site is, the licences, and where to report a problem. The notices are plain links to files of the
+// repository (the address comes from SITE_REPO or git's origin, as for "This page in the Wikion repository").
+declare const __SITE_REPO__: string;
+const repo = __SITE_REPO__;
+---
+<footer class="site-foot">
+  <p>
+    The pages of this wiki were written by AI agents from the papers it lists. Pages marked verified were checked by a second agent; the others were not. The lists are not
+    complete, and a check by an agent does not replace reading the paper: check each pointer before you rely on it.
+  </p>
+  <p>
+    <a href={`${repo}/blob/main/README.md`}>About, and the source on GitHub</a> ·
+    <a href={`${repo}/blob/main/RIGHTS.md#reporting-a-problem`}>Report an error or a rights concern</a> ·
+    <a href={`${repo}/blob/main/README.md#adding-a-paper`}>How to add a paper</a> ·
+    <a href={`${repo}/blob/main/RIGHTS.md`}>Rights and sources</a> ·
+    <a href={`${repo}/blob/main/THIRD-PARTY.md`}>Third-party notices</a> ·
+    Code: <a href={`${repo}/blob/main/LICENSE`}>MIT</a> ·
+    Text and data: <a href={`${repo}/blob/main/LICENSE-CC-BY-4.0`}>CC BY 4.0</a>
+  </p>
+</footer>

@@ -1,0 +1,47 @@
+name: regenerate-derived
+
+# Paper PRs are source-only (core/workflows/pull-request-review.md, section 3): after each merge this rebuilds the
+# derived files and commits them to main.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# One rebuild at a time, and a running one is never cancelled. GitHub keeps only the newest waiting run, which is enough:
+# every run rebuilds from all the pages.
+concurrency:
+  group: regenerate-derived
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main  # as it is now, not as it was when this run was queued
+      - uses: astral-sh/setup-uv@v7
+      - name: Assemble the bookkeeping and build the views
+        run: uv run --quiet --no-project --with pyyaml python tools/build_views.py --assemble
+      # The rumdl version must equal the pin in pyproject.toml (tests/tools/test_markdown_format.py compares them).
+      - name: Format the wiki
+        run: uv run --quiet --no-project --with rumdl==0.3.6 rumdl fmt --quiet --no-cache content/wiki
+      # Formatting moves the line numbers that content/meta/papers.json records, so the views are built again.
+      - name: Build the views from the formatted pages
+        run: uv run --quiet --no-project --with pyyaml python tools/build_views.py
+      # A push with this workflow's token starts no other workflow, so the derived commit is checked here or nowhere.
+      - name: Check the rebuilt wiki
+        run: bash tests/check_docs.sh
+      - name: Commit and push what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/meta/backlog.md content/meta/papers.json content/wiki
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate derived wiki views"
+            git push
+          fi

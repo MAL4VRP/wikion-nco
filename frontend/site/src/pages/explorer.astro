@@ -1,0 +1,13 @@
+---
+import Views from '../layouts/Views.astro';
+---
+<Views title="Explorer" here="explorer" heading="Explorer" sub="Filter the processed papers by whether they give a method, a library or a dataset, what they solve, how they work and how far each page is trusted. Filters live in the URL, so a view can be shared.">
+  <div id="chips"></div><div class="count" id="count"></div>
+  <table><thead><tr><th>Paper</th><th>Problems</th><th>Solver</th><th>Training</th><th>Trust and status</th><th>Reproduced</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note">Counts are made by script from the frontmatter of each paper.</p>
+</Views>
+<script>
+  import D from '../data/data.json';
+  import { mountExplorer } from '../views/explorer.js';
+  mountExplorer(D, import.meta.env.BASE_URL.replace(/\/$/, ''), { document, location, history });
+</script>

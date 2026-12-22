@@ -1,0 +1,7 @@
+.search{position:relative;margin-left:auto;width:min(420px,40vw);min-width:140px;flex:1 1 140px;max-width:420px}
+.search input{width:100%;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;font-size:14px}
+.search .results{position:absolute;right:0;top:110%;width:min(560px,92vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0004;padding:6px;z-index:20}
+.search .hit{display:block;padding:8px 10px;border-radius:8px;color:var(--fg)}.search .hit:hover{background:var(--acc-s);text-decoration:none}
+.search .hit b{display:block;font-size:14px}.search .hit span{display:block;font-size:12.5px;color:var(--mut);line-height:1.45}
+.search mark{background:#fde68a55;color:inherit;border-radius:3px}
+.search .none,.search .more{margin:6px 10px;font-size:13px;color:var(--mut)}

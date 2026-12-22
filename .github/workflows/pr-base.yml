@@ -1,0 +1,43 @@
+name: pr-base
+
+# Advisory (not a required check): reviewed work must reach main. An open non-paper PR stacked on
+# another branch gets a warning; a PR merged somewhere other than main, with commits that are not on main, fails and
+# gets one comment asking for the follow-up PR.
+# Titles and bodies are never read, so nothing untrusted reaches a shell.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-base-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Check that the work reaches main
+        id: check
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.ref }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_MERGED: ${{ github.event.pull_request.merged }}
+        run: |
+          set -o pipefail
+          python tools/check_pr_base.py | tee verdict.txt
+      - name: Comment when merged work is not on main
+        if: failure() && github.event.pull_request.merged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file verdict.txt

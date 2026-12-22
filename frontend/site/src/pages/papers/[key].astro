@@ -1,0 +1,27 @@
+---
+// A processed paper (one that data.json knows): its wiki page with a summary and, when the code has `# wiki:` markers, the linked view
+// above the text, in the Paper layout (no wiki sidebar). Only this route imports the paper components, so only these pages load their styles.
+import { getCollection, render } from 'astro:content';
+import Paper from '../../layouts/Paper.astro';
+import PaperGlance from '../../components/PaperGlance.astro';
+import LinkedView from '../../components/LinkedView.astro';
+import data from '../../data/data.json';
+import links from '../../data/link-data.json';
+import { paperKeyOf, paperKeys } from '../../lib/papers';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('wiki');
+  return entries.flatMap((entry) => { const key = paperKeyOf(entry); return key ? [{ params: { key }, props: { entry, key } }] : []; });
+}
+
+const { entry, key } = Astro.props;
+const { Content, headings } = await render(entry);
+const paper = data.papers.find((p: { key: string }) => p.key === key)!;
+const link = (links as Record<string, unknown>)[key];
+const keys = [...paperKeys].sort();
+---
+<Paper entry={entry} headings={headings} keys={keys} hasLink={!!link}>
+  <PaperGlance slot="before" paper={paper} />
+  {link && <LinkedView slot="before" link={link} />}
+  <Content />
+</Paper>

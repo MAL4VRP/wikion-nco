@@ -1,0 +1,14 @@
+{
+  "cases": [
+    [
+      "--n-pois", "8", "--epochs", "3", "--batch-size", "4", "--d-model", "32", "--n-heads", "4",
+      "--ff-hidden", "64", "--val-size", "2", "--print-every", "3", "--max-beams", "4"
+    ],
+    [
+      "--n-pois", "8", "--epochs", "2", "--batch-size", "4", "--d-model", "32", "--n-heads", "4",
+      "--ff-hidden", "64", "--val-size", "2", "--print-every", "2", "--max-beams", "4",
+      "--score-sampling", "correlated", "--beta", "0.01", "--max-grad-norm", "1"
+    ]
+  ],
+  "timeout": 1800
+}

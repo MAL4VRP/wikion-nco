@@ -1,0 +1,13 @@
+---
+// KaTeX's fonts use font-display: block, so a formula is invisible until its font arrives. Preload the two faces almost every
+// formula needs (letters and digits), and only on pages that contain math, so the browser fetches them with the stylesheet.
+import mainFont from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url';
+import mathFont from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url';
+const { body = '' } = Astro.props;
+---
+{body.includes('$') && (
+  <>
+    <link rel="preload" as="font" type="font/woff2" href={mainFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={mathFont} crossorigin />
+  </>
+)}

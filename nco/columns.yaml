@@ -1,0 +1,57 @@
+# The columns of the role and block tables (nco/rules/wiki-structure.md 4.11). The build checks every paper page's
+# `columns:` against this file. A column is a question about the model the paper runs.
+#
+#   belongs_to   {role: <component role>} or {block: <block of the `components` facet>}
+#   question     its one-line definition
+#   answers      the values a cell may give, as strings
+#   needs        what the paper must write out in full before the answer can be "no" (or "0")
+#   provisional  true until the column has been filled for papers it was not drafted from, and checked
+
+layers_per_step:
+  belongs_to: {role: decoder}
+  question: "How many attention layers, stacked one after another, does the query pass through at each step before the layer that gives the scores? Parallel decoders count once."
+  answers: ["0", "1", "2+"]
+  needs: "the decoder from query to score"
+  provisional: true
+reencodes:
+  belongs_to: {role: decoder}
+  question: "Are node embeddings computed again, by running the encoder or part of it, after construction starts? Updating the context or query is no."
+  answers: ["yes", "no"]
+  needs: "when the encoder runs"
+  provisional: true
+distance_at_decoding:
+  belongs_to: {role: decoder}
+  question: "Does a value between two nodes (distance, cost, edge embedding) enter the decoder's attention or score? Not counted: feasibility masks, running totals such as distance travelled, use in the encoder only."
+  answers: ["yes", "no"]
+  needs: "the decoder's attention and score formulas"
+  provisional: true
+candidate_subset:
+  belongs_to: {role: decoder}
+  question: "Are only some of the feasible nodes scored at a step? A bias that removes no node is no."
+  answers: ["yes", "no"]
+  needs: "the score or its mask"
+  provisional: true
+graph_summary_in_query:
+  belongs_to: {block: context-node}
+  question: "Is a pooled summary of all node embeddings (mean, graph embedding) an input of the query?"
+  answers: ["yes", "no"]
+  needs: "the list of the query's inputs"
+  provisional: true
+first_node_in_query:
+  belongs_to: {block: context-node}
+  question: "Is the embedding of the first node or start depot an input of the query? Raw coordinates do not count."
+  answers: ["yes", "no"]
+  needs: "the list of the query's inputs"
+  provisional: true
+skip_or_ff_before_score:
+  belongs_to: {block: context-node}
+  question: "After the decoder's attention (or after the query is formed, if there is none) and before the score, is there a skip connection or a feed-forward layer, experts included? Not counted: a single linear projection, layers that build the query's inputs."
+  answers: ["yes", "no"]
+  needs: "the decoder from query to score"
+  provisional: true
+keys_updated:
+  belongs_to: {block: context-node}
+  question: "Do the keys or values change during construction with per-node state? A mask alone is no, and so are keys recomputed because the encoder runs again."
+  answers: ["yes", "no"]
+  needs: "how keys and values are computed"
+  provisional: true

@@ -1,0 +1,28 @@
+/* Global styles shared by every page: tokens (and the colour schemes), reset, header, nav, controls. Page kinds add their own:
+   wiki.css (wiki pages: sidebar and .prose) and views.css (data views, everything scoped under .views). */
+:root{--g-lib:#e0a458;--wiki-accent:#17a06a;--bg:#fbfbfa;--fg:#1b1d21;--mut:#6b7078;--line:#e6e6e2;--card:#fff;--acc:#2f5bea;--acc-s:#e8eefd;--code:#f4f4f1;--on-acc:#fff;--ok-bg:#dff3e7;--ok-fg:#166a3a;--warn-bg:#fff1d6;--warn-fg:#8a5a00;--no-bg:#f9dedc;--no-fg:#a1281f;--old-bg:#ffe0cc;--old-fg:#963a06;--g-paper:var(--wiki-accent);--g-problem:#0a1530;--g-role:#4f7fe0;--c1:#2f5bea;--c2:#2f7d57;--c3:#6b7078}
+@media(prefers-color-scheme:dark){:root{--wiki-accent:#5ee0a0;--g-problem:#dbe9ff;--g-role:#7ea6ff;--bg:#121316;--fg:#e9eaec;--mut:#9aa0a8;--line:#272a30;--card:#1a1c21;--acc:#7b9bff;--acc-s:#1f2a4a;--code:#1d1f24;--on-acc:#0b1020;--ok-bg:#16352a;--ok-fg:#7fe0a8;--warn-bg:#3b2f12;--warn-fg:#f2c466;--no-bg:#3b1c1a;--no-fg:#ff9a90;--old-bg:#4a2408;--old-fg:#ff9d52;--c1:#4a6fe3;--c2:#2f9468;--c3:#6b7078}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+html{scroll-behavior:smooth}
+html[data-palette="warm"]{--acc:#c2410c;--acc-s:#fbe7dc;--c1:#c2410c;--g-paper:#c2410c;--g-problem:#7c5a00;--g-role:#0f766e}
+@media(prefers-color-scheme:dark){html[data-palette="warm"]{--acc:#fb923c;--acc-s:#3b2210;--on-acc:#2a1204;--c1:#ea6a1c;--g-paper:#ff8a5b;--g-problem:#fde68a;--g-role:#7dd3c0}}
+html[data-palette="cb"]{--acc:#0072b2;--acc-s:#d6e9f7;--ok-bg:#d6e9f7;--ok-fg:#004c78;--warn-bg:#fdf0d0;--warn-fg:#7a5200;--no-bg:#f6d9c6;--no-fg:#8a3b00;--c1:#0072b2;--c2:#009e73;--c3:#777777;--g-paper:#0072b2;--g-problem:#b35000;--g-role:#007a59}
+@media(prefers-color-scheme:dark){html[data-palette="cb"]{--acc:#56b4e9;--acc-s:#12304a;--on-acc:#06141f;--ok-bg:#12304a;--ok-fg:#8fd0f5;--warn-bg:#3d2f0a;--warn-fg:#f0c14b;--no-bg:#44200a;--no-fg:#ff9a5c;--c1:#0072b2;--c2:#009e73;--c3:#777777;--g-paper:#56b4e9;--g-problem:#f0e442;--g-role:#00b386}}
+html[data-palette="hc"]{--bg:#ffffff;--fg:#000000;--mut:#333333;--line:#000000;--card:#ffffff;--code:#f0f0f0;--acc:#0050b3;--acc-s:#d6e6ff;--ok-bg:#ffffff;--ok-fg:#005a00;--warn-bg:#ffffff;--warn-fg:#7a4b00;--no-bg:#ffffff;--no-fg:#b00000;--c1:#0050b3;--c2:#005a00;--c3:#333333;--g-paper:#0050b3;--g-problem:#000000;--g-role:#006b2e}
+@media(prefers-color-scheme:dark){html[data-palette="hc"]{--bg:#000000;--fg:#ffffff;--mut:#dddddd;--line:#ffffff;--card:#000000;--code:#1a1a1a;--acc:#66b3ff;--acc-s:#001a33;--on-acc:#000000;--ok-bg:#000000;--ok-fg:#00ff7f;--warn-bg:#000000;--warn-fg:#ffd700;--no-bg:#000000;--no-fg:#ff6b6b;--c1:#3a86d9;--c2:#00a35c;--c3:#999999;--g-paper:#66b3ff;--g-problem:#ffee00;--g-role:#00ff7f}}
+html[data-palette="hc"] .cell,html[data-palette="hc"] .pill,html[data-palette="hc"] .chip{border:1px solid currentColor}
+[hidden]{display:none!important}
+body:has(.views){overflow-x:hidden}
+
+/* header: one for every page */
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em;color:inherit}.brand:hover{text-decoration:none}.brand .mark{display:inline-flex;line-height:0}
+.wtag{font-size:12px;font-weight:600;color:var(--wiki-accent);border:1px solid var(--wiki-accent);border-radius:6px;padding:1px 7px;margin-left:-10px;letter-spacing:.02em}
+.mainnav{display:flex;gap:16px;font-size:14px;white-space:nowrap;flex-shrink:0}.mainnav a{color:var(--mut)}.mainnav a.on{color:var(--fg);font-weight:600}
+.hright{display:flex;gap:14px;align-items:center;flex-shrink:0}
+.top select.pal{padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font-size:12px}
+.mode{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin:0;white-space:nowrap}
+.site-foot{max-width:1100px;margin:48px auto 24px;padding:16px 24px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--mut)}.site-foot p{margin:0 0 6px}.site-foot a{color:inherit;text-decoration:underline}

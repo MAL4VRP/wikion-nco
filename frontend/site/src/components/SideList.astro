@@ -1,0 +1,19 @@
+---
+// One level of the wiki sidebar: the folder's pages, then each subfolder under its index page or, without one, its name. A subfolder
+// can be collapsed; it starts open only when it holds the page being read, as the top folders do.
+import { folderLabel, holds } from '../lib/sidebar.js';
+
+const { node, href, label, current, withIndex = false } = Astro.props;
+---
+<ul>
+  {withIndex && node.index && <li><a href={href(node.index.id)} aria-current={node.index.id === current ? 'page' : undefined}>{label(node.index)}</a></li>}
+  {node.pages.map((e: any) => (<li><a href={href(e.id)} aria-current={e.id === current ? 'page' : undefined}>{label(e)}</a></li>))}
+  {node.folders.map((f: any) => (
+    <li class="sub">
+      <details open={holds(f, current)}>
+        <summary>{f.index ? <a href={href(f.index.id)} aria-current={f.index.id === current ? 'page' : undefined}>{label(f.index)}</a> : <span>{folderLabel(f.name)}</span>}</summary>
+        <Astro.self node={f} href={href} label={label} current={current} />
+      </details>
+    </li>
+  ))}
+</ul>

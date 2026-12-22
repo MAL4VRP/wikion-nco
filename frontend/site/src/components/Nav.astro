@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import { benchmarkKeyOf, defaultPaperKey, paperKeys } from '../lib/papers';
+const { here } = Astro.props;       // the brand "Wikion" is the link to Home, so the menu has no Home item. 'home' | 'paper' | 'benchmark' | 'explorer' | 'coverage' | 'views' | 'wiki'
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// the entry appears only when the wiki being built has a benchmark page to open
+const benchmark = (await getCollection('wiki')).map(benchmarkKeyOf).filter(Boolean).sort()[0];
+const items = [['explorer', 'Explorer', '/explorer/'], ...(defaultPaperKey ? [['paper', 'Papers', `/papers/${defaultPaperKey}/`]] : []),
+  ...(benchmark ? [['benchmark', 'Benchmarks and libraries', `/benchmarks/${benchmark}/`]] : []),
+  ['coverage', 'Coverage', '/coverage/'], ['views', 'More views', '/views/'], ['wiki', 'Wiki', '/wiki/']];
+---
+<nav class="mainnav" aria-label="Main">
+  {items.map(([k, n, h]) => <a href={`${base}${h}`} class={here === k ? 'on' : undefined} data-paper-link={k === 'paper' ? '' : undefined} data-keys={k === 'paper' ? [...paperKeys].join(',') : undefined}>{n}</a>)}
+</nav>

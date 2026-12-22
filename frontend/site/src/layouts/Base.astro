@@ -1,0 +1,37 @@
+---
+// The shell of every page: <head>, the header (brand, main nav, search, colour scheme) and the page body in the slot.
+// Page kinds wrap it: Page.astro (a wiki page with its sidebar) and Views.astro (the data views).
+import 'katex/dist/katex.min.css';
+import '../styles/base.css';
+import Search from '../components/Search.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { BRAND, titleSuffix } from '../lib/brand.js';
+import { logoSvg } from '../lib/logo.js';
+const { title, here } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} · {titleSuffix}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href={`${base}/`}><span class="mark" set:html={logoSvg({ accent: BRAND.accent, size: 32, id: 'wk-logo' })} />{BRAND.name}</a><span class="wtag" title="This wiki: neural combinatorial optimization">{BRAND.tag}</span><Nav here={here} /><Search />
+      <div class="hright" id="hright"></div>
+    </header>
+    <slot />
+    <Footer />
+    <script>
+      import { mountChrome } from '../views/chrome.js';
+      import { mountLastPaper } from '../views/lastpaper.js';
+      mountChrome({ document, location, localStorage, window });
+      mountLastPaper({ document, localStorage, base: import.meta.env.BASE_URL.replace(/\/$/, '') });
+    </script>
+  </body>
+</html>

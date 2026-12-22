@@ -1,0 +1,1325 @@
+- key: AM_Kool_2019
+  title: Attention, Learn to Solve Routing Problems! (Kool et al.)
+  year: 2019
+  source: https://arxiv.org/abs/1803.08475v3
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - tsp
+    - cvrp
+    - sdvrp
+    - op
+    - pctsp
+    - spctsp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - greedy-rollout
+      - exponential
+    inference:
+    - greedy
+    - sampling
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      decoder:
+      - context-node
+      - glimpse
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    tsp: Section 1 and Section 3
+    cvrp: Section 5.1 and Appendix C
+    sdvrp: Section 5.1 and Appendix C
+    op: Section 5.1 and Appendix D
+    pctsp: Section 5.1 and Appendix E
+    spctsp: Section 5.1 and Appendix F
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: ELG_Gao_2024
+  title: Towards Generalizable Neural Solvers for Vehicle Routing Problems via Ensemble with Transferrable Local Policy (Gao
+    et al.)
+  year: 2024
+  source: https://arxiv.org/abs/2308.14104v3
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - tsp
+    - cvrp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      decoder:
+      - context-node
+      - glimpse
+      - local-policy
+      decision-head:
+      - dot-product-pointer
+      - normalized-distance-penalty
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    tsp: Section 2.1
+    cvrp: Section 2.1
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: EdgeAware_Liang_2026
+  title: Edge-aware Decoding for Neural Asymmetric Routing (Liang, Chen and Zhang)
+  year: 2026
+  source: https://arxiv.org/abs/2606.02136v1
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - atsp
+    - cvrp
+    variants:
+    - ACVRP
+    geometry:
+    - non-euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    components:
+      embedding:
+      - svd-initialization
+      - linear-projection
+      encoder:
+      - self-attention
+      - mixed-score-attention
+      - sinkhorn-normalization
+      decoder:
+      - context-node
+      decision-head:
+      - dot-product-pointer
+      - edge-feature-bias
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    atsp: Section 3.1
+    cvrp: Section 3.5 and Appendix B
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:33:08+00:00'
+- key: HeavyDecoder_Luo_2023
+  title: 'Neural Combinatorial Optimization with Heavy Decoder: Toward Large Scale Generalization (Luo et al.)'
+  year: 2023
+  source: https://arxiv.org/abs/2310.07985v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - tsp
+    - cvrp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - supervised
+      sl:
+      - exact-solver
+      - heuristic-solver
+    inference:
+    - greedy
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      decoder:
+      - heavy-decoder
+      decision-head:
+      - linear-projection
+      feasibility:
+      - action-set
+      - mask
+  described_in:
+    tsp: Appendix C.1
+    cvrp: Appendix D.1
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:32:56+00:00'
+- key: L2D_Zhang_2020
+  title: Learning to Dispatch for Job Shop Scheduling via Deep Reinforcement Learning (Zhang et al.)
+  year: 2020
+  source: https://arxiv.org/abs/2010.12367v1
+  facets:
+    scope: neuro-co
+    domains:
+    - scheduling
+    problems:
+    - jssp
+    geometry:
+    - n-a
+    agents:
+    - n-a
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - ppo
+      baseline:
+      - critic
+    inference:
+    - greedy
+    components:
+      embedding:
+      - raw-input
+      encoder:
+      - graph-isomorphism-network
+      decoder:
+      - n-a
+      decision-head:
+      - candidate-mlp-scoring
+      feasibility:
+      - action-set
+  described_in:
+    jssp: Section 3 and Section 4.1
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: LRM_Li_2025
+  title: 'LRM-1B: Towards Large Routing Model (Li et al.)'
+  year: 2025
+  source: https://arxiv.org/abs/2507.03300v1
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - cvrp
+    - mtvrp
+    variants:
+    - CVRP
+    - OVRP
+    - VRPB
+    - VRPL
+    - VRPTW
+    - OVRPTW
+    - OVRPB
+    - OVRPL
+    - VRPBL
+    - VRPBTW
+    - VRPLTW
+    - OVRPBL
+    - OVRPBTW
+    - OVRPLTW
+    - VRPBLTW
+    - OVRPBLTW
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: domain-foundation-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: multi-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      - rms-norm
+      - swiglu
+      - spectral-norm
+      decoder:
+      - context-node
+      - glimpse
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    cvrp: Section 3.1 and Appendix B
+    mtvrp: Section 3.1 and Appendix B
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: MACSIM_Luttmann_2025
+  title: Multi-Action Self-Improvement for Neural Combinatorial Optimization (Luttmann and Xie)
+  year: 2025
+  source: https://arxiv.org/abs/2510.12273v1
+  facets:
+    scope: neuro-co
+    domains:
+    - scheduling
+    - routing
+    problems:
+    - fjsp
+    - ffsp
+    - hcvrp
+    geometry:
+    - euclidean
+    agents:
+    - multi
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - self-improvement
+      si:
+      - sampling
+    inference:
+    - greedy
+    - sampling
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - cross-attention
+      - self-attention
+      decoder:
+      - n-a
+      decision-head:
+      - joint-agent-task-scoring
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    fjsp: Section 5.1 and Appendix C.1
+    ffsp: Section 5.1 and Appendix C.2
+    hcvrp: Section 5.1 and Appendix C.3
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: MTL_Liu_2024
+  title: Multi-Task Learning for Routing Problem with Cross-Problem Zero-Shot Generalization (Liu et al.)
+  year: 2024
+  source: https://arxiv.org/abs/2402.16891v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - mtvrp
+    - cvrp
+    variants:
+    - CVRP
+    - VRPTW
+    - OVRP
+    - VRPMB
+    - VRPL
+    - VRPMBTW
+    - VRPMBL
+    - OVRPL
+    - OVRPLTW
+    - OVRPMBTW
+    - OVRPMBLTW
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: multi-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    - beam-search
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      decoder:
+      - context-node
+      - glimpse
+      - attribute-composition
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+      - attribute-composition
+  described_in:
+    mtvrp: Section 3 and Section 5
+    cvrp: Section 3
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:34:30+00:00'
+- key: MVMoE_Zhou_2024
+  title: 'MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts (Zhou et al.)'
+  year: 2024
+  source: https://arxiv.org/abs/2405.01029v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - mtvrp
+    variants:
+    - CVRP
+    - VRPTW
+    - OVRP
+    - VRPL
+    - VRPB
+    - OVRPTW
+    - OVRPB
+    - OVRPL
+    - VRPBL
+    - VRPBTW
+    - VRPLTW
+    - OVRPBL
+    - OVRPBTW
+    - OVRPLTW
+    - VRPBLTW
+    - OVRPBLTW
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: multi-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      - mixture-of-experts
+      decoder:
+      - context-node
+      - glimpse
+      - mixture-of-experts
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    mtvrp: Section 3 and Appendix A
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: MatNet_Kwon_2021
+  title: Matrix Encoding Networks for Neural Combinatorial Optimization (Kwon et al.)
+  year: 2021
+  source: https://arxiv.org/abs/2106.11113v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    - scheduling
+    problems:
+    - atsp
+    - ffsp
+    geometry:
+    - non-euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - sampling
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - one-hot-random-init
+      encoder:
+      - mixed-score-attention
+      decoder:
+      - context-node
+      - glimpse
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    atsp: Section 4 and Appendix B
+    ffsp: Section 5 and Appendix G
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: POMO_Kwon_2020
+  title: 'POMO: Policy Optimization with Multiple Optima for Reinforcement Learning (Kwon et al.)'
+  year: 2020
+  source: https://arxiv.org/abs/2010.16011v3
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    - packing
+    problems:
+    - tsp
+    - cvrp
+    - knapsack
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      decoder:
+      - context-node
+      - glimpse
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    tsp: Section 5.1 and Appendix B.1
+    cvrp: Section 5.2 and Appendix C.1
+    knapsack: Section 5.3 and Appendix D.1
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: PtrNetRL_Bello_2017
+  title: Neural Combinatorial Optimization with Reinforcement Learning (Bello et al.)
+  year: 2017
+  source: https://arxiv.org/abs/1611.09940v3
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    - packing
+    problems:
+    - knapsack
+    - tsp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - critic
+      - exponential
+    inference:
+    - greedy
+    - ensemble
+    - sampling
+    - active-search
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - lstm
+      decoder:
+      - lstm
+      - glimpse
+      decision-head:
+      - additive-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    tsp: Section 3
+    knapsack: Section 6.1
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: PtrNet_Vinyals_2015
+  title: Pointer Networks (Vinyals et al.)
+  year: 2015
+  source: https://arxiv.org/abs/1506.03134v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - tsp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - supervised
+      sl:
+      - exact-solver
+      - heuristic-solver
+    inference:
+    - beam-search
+    - constrained
+    components:
+      embedding:
+      - raw-input
+      encoder:
+      - lstm
+      decoder:
+      - lstm
+      decision-head:
+      - additive-pointer
+      feasibility:
+      - n-a
+  described_in:
+    tsp: Section 3.3
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: RADAR_Yi_2026
+  title: 'RADAR: Learning to Route with Asymmetry-aware Distance Representations (Yi et al.)'
+  year: 2026
+  source: https://arxiv.org/abs/2603.03388v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - atsp
+    - cvrp
+    - mtvrp
+    - vrptw
+    variants:
+    - ACVRP
+    - AOVRP
+    - AVRPB
+    - AVRPL
+    - AOVRPB
+    - AOVRPL
+    - AVRPBL
+    - AVRPTW
+    - AOVRPBL
+    - AOVRPTW
+    - AVRPBTW
+    - AVRPLTW
+    - AOVRPBTW
+    - AOVRPLTW
+    - AVRPBLTW
+    - AOVRPBLTW
+    geometry:
+    - non-euclidean
+    - real-routing
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: multi-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - svd-initialization
+      - linear-projection
+      encoder:
+      - self-attention
+      - mixed-score-attention
+      - sinkhorn-normalization
+      decoder:
+      - context-node
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    atsp: Section 3, Section 5.1 and Appendix B.1
+    cvrp: Section 3, Section 5.1, Appendix A and Appendix B.1
+    vrptw: Section 3, Appendix A and Section 5.3
+    mtvrp: Section 3, Section 5.2, Appendix A, Appendix B.2 and Appendix C.2
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: RRNCO_Son_2025
+  title: 'RRNCO: Towards Real-World Routing with Neural Combinatorial Optimization (Son et al.)'
+  year: 2025
+  source: https://arxiv.org/abs/2503.16159v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - atsp
+    - cvrp
+    - vrptw
+    - svrp
+    variants:
+    - ACVRP
+    - ACVRPTW
+    geometry:
+    - non-euclidean
+    - real-routing
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - augmentation
+    components:
+      embedding:
+      - adaptive-node-embedding
+      - linear-projection
+      encoder:
+      - attention-free-module
+      - neural-adaptive-bias
+      decoder:
+      - context-node
+      - glimpse
+      - feed-forward
+      - identity-mapping
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      - log-distance-bias
+      feasibility:
+      - mask
+  described_in:
+    atsp: Section 3.1 and Section 6.2
+    cvrp: Section 3.1, Section 6.2 and Appendix B.3
+    vrptw: Section 3.1, Section 6.2 and Appendix B.3
+    svrp: Section 6.3 and Appendix E
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: ReLD_Huang_2025
+  title: Rethinking Light Decoder-based Solvers for Vehicle Routing Problems (Huang et al.)
+  year: 2025
+  source: https://arxiv.org/abs/2503.00753v1
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - cvrp
+    - atsp
+    - mtvrp
+    variants:
+    - CVRP
+    - VRPTW
+    - OVRP
+    - VRPL
+    - VRPB
+    - OVRPTW
+    - OVRPB
+    - OVRPL
+    - VRPBL
+    - VRPBTW
+    - VRPLTW
+    - OVRPBL
+    - OVRPBTW
+    - OVRPLTW
+    - VRPBLTW
+    - OVRPBLTW
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: multi-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - augmentation
+    - multi-start
+    components:
+      embedding:
+      - linear-projection
+      encoder:
+      - self-attention
+      decoder:
+      - context-node
+      - identity-mapping
+      - feed-forward
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      - log-distance-bias
+      feasibility:
+      - mask
+  described_in:
+    cvrp: Section 2.1 and Section 4.1
+    atsp: Appendix F
+    mtvrp: Section 4.2 and Table 5
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:37:19+00:00'
+- key: RouteFinder_Berto_2025
+  title: 'RouteFinder: Towards Foundation Models for Vehicle Routing Problems (Berto et al.)'
+  year: 2025
+  source: https://arxiv.org/abs/2406.15007v4
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - cvrp
+    - mtvrp
+    variants:
+    - CVRP
+    - VRPTW
+    - OVRP
+    - VRPL
+    - VRPB
+    - OVRPTW
+    - VRPBL
+    - VRPBLTW
+    - VRPBTW
+    - VRPLTW
+    - OVRPB
+    - OVRPBL
+    - OVRPBLTW
+    - OVRPBTW
+    - OVRPL
+    - OVRPLTW
+    - VRPMB
+    - OVRPMB
+    - VRPMBL
+    - VRPMBTW
+    - OVRPMBL
+    - OVRPMBTW
+    - VRPMBLTW
+    - OVRPMBLTW
+    - MDCVRP
+    - MDOVRP
+    - MDVRPB
+    - MDVRPL
+    - MDVRPTW
+    - MDOVRPTW
+    - MDOVRPB
+    - MDOVRPL
+    - MDVRPBL
+    - MDVRPBTW
+    - MDVRPLTW
+    - MDOVRPBL
+    - MDOVRPBTW
+    - MDOVRPLTW
+    - MDVRPBLTW
+    - MDOVRPBLTW
+    - MDVRPMB
+    - MDOVRPMB
+    - MDVRPMBL
+    - MDVRPMBTW
+    - MDOVRPMBL
+    - MDOVRPMBTW
+    - MDVRPMBLTW
+    - MDOVRPMBLTW
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: domain-foundation-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: foundation
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - linear-projection
+      - global-attribute-embedding
+      encoder:
+      - self-attention
+      - rms-norm
+      - swiglu
+      - mixture-of-experts
+      decoder:
+      - context-node
+      - glimpse
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    cvrp: Section 3.1 and Appendix A
+    mtvrp: Section 3.1, Section 4.1 and Appendix A
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: S2VDQN_Dai_2017
+  title: Learning Combinatorial Optimization Algorithms over Graphs (Dai, Khalil et al.)
+  year: 2017
+  source: https://arxiv.org/abs/1704.01665v4
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    - graph-optimization
+    problems:
+    - tsp
+    - mvc
+    - maxcut
+    - scp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - dqn
+      baseline:
+      - none
+    inference:
+    - greedy
+    components:
+      embedding:
+      - structure2vec
+      encoder:
+      - structure2vec
+      decoder:
+      - n-a
+      decision-head:
+      - node-value-head
+      feasibility:
+      - action-set
+  described_in:
+    tsp: Section 2 and Section 4.1
+    mvc: Section 2 and Section 4.1
+    maxcut: Section 2 and Section 4.1
+    scp: Appendix B
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:38:43+00:00'
+- key: Transformer_Vaswani_2017
+  title: Attention Is All You Need (Vaswani et al.)
+  year: 2017
+  source: https://arxiv.org/abs/1706.03762v7
+  facets:
+    scope: background
+    geometry:
+    - n-a
+    agents:
+    - n-a
+    training:
+      paradigm:
+      - supervised
+      sl:
+      - reference-data
+    inference:
+    - beam-search
+    components:
+      embedding:
+      - token-embedding
+      encoder:
+      - self-attention
+      decoder:
+      - transformer-decoder
+      decision-head:
+      - vocabulary-softmax
+      feasibility:
+      - n-a
+  described_in: {}
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'
+- key: VRPRL_Nazari_2018
+  title: Reinforcement Learning for Solving the Vehicle Routing Problem (Nazari et al.)
+  year: 2018
+  source: https://arxiv.org/abs/1802.04240v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - tsp
+    - cvrp
+    - sdvrp
+    - svrp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - critic
+    inference:
+    - greedy
+    - beam-search
+    components:
+      embedding:
+      - pointwise-conv1d
+      encoder:
+      - n-a
+      decoder:
+      - lstm
+      decision-head:
+      - additive-pointer
+      feasibility:
+      - mask
+  described_in:
+    tsp: Appendix A
+    cvrp: Section 4
+    sdvrp: Section 4 and Appendix C.2
+    svrp: Appendix C.6
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:38:53+00:00'
+- key: VaFM_Gui_2026
+  title: Vision-Assisted Foundation Model for Solving Multi-Task Vehicle Routing Problems (Gui et al.)
+  year: 2026
+  source: https://arxiv.org/abs/2606.10431v1
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - cvrp
+    - mtvrp
+    variants:
+    - CVRP
+    - OVRP
+    - VRPB
+    - OVRPB
+    - VRPBL
+    - OVRPBL
+    - VRPBLTW
+    - OVRPBLTW
+    - VRPBTW
+    - OVRPBTW
+    - VRPL
+    - OVRPL
+    - VRPLTW
+    - OVRPLTW
+    - VRPTW
+    - OVRPTW
+    - VRPMB
+    - OVRPMB
+    - VRPMBL
+    - OVRPMBL
+    - VRPMBTW
+    - OVRPMBTW
+    - VRPMBLTW
+    - OVRPMBLTW
+    - MDCVRP
+    - MDOVRP
+    - MDVRPB
+    - MDVRPL
+    - MDVRPTW
+    - MDOVRPB
+    - MDOVRPL
+    - MDOVRPTW
+    - MDVRPBL
+    - MDVRPBTW
+    - MDVRPLTW
+    - MDOVRPBL
+    - MDOVRPBTW
+    - MDOVRPLTW
+    - MDVRPBLTW
+    - MDOVRPBLTW
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: domain-foundation-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: foundation
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - shared
+    inference:
+    - greedy
+    - multi-start
+    - augmentation
+    components:
+      embedding:
+      - linear-projection
+      - global-attribute-embedding
+      - cnn-image-encoder
+      encoder:
+      - self-attention
+      - mixture-of-experts
+      - vision-graph-fusion
+      decoder:
+      - context-node
+      - glimpse
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    cvrp: Section III-A
+    mtvrp: Section III-A and Section V-A1
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-19T23:13:25+00:00'

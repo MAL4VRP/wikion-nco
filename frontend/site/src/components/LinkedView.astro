@@ -1,0 +1,25 @@
+---
+import '../styles/views.css';
+import { jsonForScript } from '../lib/json.js';        // the data-view components are styled by the scoped .views rules
+// The linked view (decomposition boxes, graph, code) of a paper that has an entry in link-data.json. The entry is passed to the
+// browser as JSON; src/views/linked.js does the rest. The drawing is a static file under /model-data/graphs/.
+const { link } = Astro.props;
+---
+<section class="views" id="linked-view">
+  <h2 style="margin:1.4em 0 .3em">Decomposition, graph and code, linked</h2>
+  <p>Each box is a cell of this paper's row in the modular decomposition table. Click one to see where it lives in the data-flow graph and in the code.</p>
+  <div class="pipe" id="pipe"></div>
+  <p class="msg" id="msg">Click a box, or click a green module in the graph (when two boxes share a module, clicking again switches between them).</p>
+  <div class="gtool" id="gtool" hidden></div>
+  <div class="link2" id="link2"><div class="panel night" id="gwrap"><span class="k">loading graph…</span></div><div class="codeb" id="codeb"><div class="chd">code</div><pre></pre></div></div>
+  <p class="note">Boxes, code and modules come from the <code># wiki:</code> markers in the code, exported to <code>content/meta/models/&lt;key&gt;.json</code>; the drawing comes from running the folder's own <code>build_model</code> and <code>example_step</code> through torchview. A box tied to a function or method lights the modules that run inside it when the example step runs (traced, so a module that does not run in that step is not lit); the drawing can only show modules, so the environment's mask (M5) has no highlight.</p>
+  <script type="application/json" id="linked-data" set:html={jsonForScript(link)} />
+</section>
+<script>
+  import renderMathInElement from 'katex/dist/contrib/auto-render.mjs';
+  import { mountLinked } from '../views/linked.js';
+  const LD = JSON.parse(document.getElementById('linked-data')!.textContent!);
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const math = (el: HTMLElement) => renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+  mountLinked(LD, { base, document, fetch: (u: string) => fetch(u), math });
+</script>

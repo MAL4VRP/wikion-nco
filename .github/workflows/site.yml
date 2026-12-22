@@ -1,0 +1,92 @@
+name: site
+
+# Builds the read-only site (frontend/site) from the wiki and checks it. On a push to main of MAL4VRP/wikion-nco, and
+# nowhere else, it then publishes the site to GitHub Pages (the repository's Pages source must be "GitHub Actions").
+# The site's data (data.json, tips.json, link-data.json, the network drawings) is not committed: this workflow generates it
+# from the checkout before building, after assembling the wiki's derived files in that throwaway checkout, so a paper pull
+# request (only the paper's own files) is built as main will be after its merge. Nothing here pushes or commits.
+# It runs on any change that can break the site or its data.
+#
+# A red job means something is broken, possibly on main already: the build check reads every page of the wiki on every pull
+# request, on purpose, so a broken link or formula is seen at once, whoever wrote it. If the pull request did not cause it,
+# fix main (or have it fixed) and rerun.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.workflow }}-${{ github.ref }}
+  # A newer push must not stop a deploy half way; only a pull request's older run is cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", "content/**", "core/**", "nco/**", "tools/**", "tests/**", "pyproject.toml", "uv.lock", "wikion.yaml", ".github/workflows/site.yml"]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["frontend/**", "content/**", "core/**", "nco/**", "tools/**", "tests/**", "pyproject.toml", "uv.lock", "wikion.yaml", ".github/workflows/site.yml"]
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      REQUIRE_CHROME: "1"            # the browser tests must run here, not skip
+      SITE_REPO: https://github.com/${{ github.repository }}
+      PUBLISH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'MAL4VRP/wikion-nco' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/site/package-lock.json
+      - name: Install Graphviz (the network drawings)
+        run: sudo apt-get update -q && sudo apt-get install -y -q graphviz
+      - name: Generate the site's data from this checkout (the wiki's derived files are assembled first)
+        timeout-minutes: 10          # a model whose example step hangs must not hold the job
+        run: bash frontend/tools/build_data.sh --assemble
+      - name: Data contract tests (the data says what the wiki says; the snippets are the code's lines)
+        run: uv run pytest frontend/tests/test_data_contract.py frontend/tests/test_check_output.py frontend/tests/test_hand_checks.py -q
+      - name: Install (exact lock file, no install scripts)
+        working-directory: frontend/site
+        run: npm ci --ignore-scripts
+      - name: Build (Astro, then the Pagefind search index)
+        working-directory: frontend/site
+        run: npm run build
+      - name: Check the build against the wiki (every page built, every link and anchor resolves)
+        working-directory: frontend/site
+        run: npm run check
+      - name: Tests (fixture wiki, the data views, search and the paper page in Chrome)
+        working-directory: frontend/site
+        run: npm test
+      - name: Build again as GitHub Pages serves it, under the repository's name, and check it
+        if: ${{ env.PUBLISH == 'true' }}
+        working-directory: frontend/site
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}
+        run: npm run build && npm run check
+      - name: Upload the site for GitHub Pages
+        if: ${{ env.PUBLISH == 'true' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: frontend/site/dist
+
+  publish:
+    needs: site
+    # A Pages site is public even when its repository is private, so this names the one repository that may publish.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'MAL4VRP/wikion-nco'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

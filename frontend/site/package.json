@@ -1,0 +1,25 @@
+{
+  "name": "wikion-site",
+  "private": true,
+  "type": "module",
+  "description": "Read-only site for the Wikion wiki. Reads ../../content/wiki in place and never writes to it.",
+  "scripts": {
+    "data": "node scripts/data.mjs",
+    "predev": "node scripts/data.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/data.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check-build.mjs",
+    "pretest": "node scripts/data.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "astro": "7.4.13",
+    "katex": "0.19.1",
+    "pagefind": "1.6.0",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0"
+  }
+}

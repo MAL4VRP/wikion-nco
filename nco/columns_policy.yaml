@@ -1,0 +1,9 @@
+# How a check of a page's cells behaves (nco/rules/wiki-structure.md 4.11). One setting, which a maintainer changes.
+#
+#   page_edit_cancels_check  true: a check counts only if it is not older than the page's `generated.at`, so any content
+#                            edit of the page cancels it, and the cells are checked again.
+#                            false: a check counts while the fingerprints of the cells equal the recorded ones; an edit
+#                            of the page's prose does not cancel it (the page's own check is cancelled as before).
+#                            The fingerprint covers the cell, its model, the column and the paper's own addresses (arXiv, DOI,
+#                            OpenReview) in the sources and the official code's url and commit, so a new paper version or code commit cancels it either way.
+page_edit_cancels_check: true

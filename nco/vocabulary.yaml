@@ -1,0 +1,135 @@
+# The words of this wiki's subject: the lists another subject would change. nco/tools/build_views.py reads them, and
+# tests/check_docs.sh through it; tests/test_boundary.py checks that core names none of them.
+# Their meaning and the rules for extending them are in nco/rules/wiki-structure.md, section 4. Order matters: the
+# generated views follow it. Keys are names of lists and fields, values are words of the subject.
+#
+# Not here, still in nco/tools/build_views.py: field names and table schemas (FACET_TAGS, TRAIN_KEYS, ENV_KEYS, VIEW_FIELDS,
+# LABEL_COLUMNS), the result metrics (METRICS), and the words of code artifacts, reproductions and decomposition boxes,
+# which wait for the decision on where the code rules belong. Its categories matrix repeats the geometry and agent
+# values, and nco/tools/check_topic.sh still writes some of these words out (see the comment in topic_setup).
+
+# Domains with a folder of problem pages under content/wiki/problems/, then the domains without one.
+domain_folders: [routing, scheduling, graph-optimization, assignment, packing]
+domains_without_folder: [mip, sat, other]
+
+geometry: [euclidean, non-euclidean, real-routing, n-a]
+agents: [single, multi, n-a]
+
+# Problem pages are named after their problem tag; these pages are shared by several tags.
+problem_pages:
+  - page: prize-collecting
+    problems: [op, pctsp, spctsp]
+
+# Names a benchmark page may write in `environments:` besides problem tags and VRP variant codes (rules, section 3).
+# Spellings are lowercase letters, digits and inner hyphens, and each belongs to one entry only. Do not list a name that
+# means different problems in different papers.
+#   problem_names: problems with no page yet, e.g.  mtsp: {name: multiple travelling salesman problem, aliases: [multi-tsp]}
+#   problem_aliases: other spellings of problems that have a page, e.g.  cvrp: [capacitated-vrp]
+problem_names:
+  sdvrptw: {name: Split delivery vehicle routing with time windows}
+  pcvrptw: {name: Prize-collecting vehicle routing with time windows}
+  pdptw: {name: Pickup and delivery with time windows}
+  toptw: {name: Team orienteering with time windows}
+  cvrpstw: {name: Capacitated vehicle routing with soft time windows}
+  dvrptw: {name: Dynamic vehicle routing with time windows}
+  dsvrptw: {name: Dynamic and stochastic vehicle routing with time windows}
+  hcvrp-minsum: {name: 'Heterogeneous capacitated vehicle routing, minimize total travel time'}
+  pcvrp: {name: 'Prize-collecting capacitated vehicle routing, maximize profit minus travel time'}
+  team-op: {name: Team orienteering}
+  pdp: {name: 'Pickup and delivery problem: each pickup before its delivery, no time windows'}
+  mtsp: {name: Multiple travelling salesman problem}
+  skill-vrp: {name: 'Skill vehicle routing: technicians with skill levels serve customers that need a skill level'}
+  smtwtp: {name: Single machine total weighted tardiness problem}
+  dpp: {name: 'Decap placement problem (electronic design automation)'}
+  mdpp: {name: 'Multi-port decap placement problem (electronic design automation)'}
+  flp: {name: Facility location problem}
+  max-coverage: {name: Maximum coverage problem}
+problem_aliases: {}
+
+# VRP variants (nco/rules/wiki-structure.md 4.1). A paper that reports results on attribute variants of the CVRP lists
+# them in `facets.variants`; the family's problem tag is for a multi-task model that covers several of them. Each code
+# is the attribute letters around VRP, in this order. C is optional (CVRP, ACVRPTW): codes are compared without it.
+# Base codes (VRP, CVRP) are not variants.
+variant_family: mtvrp
+variant_grammar: 'A?(?:MD)?O?C?VRP(?:MB|B)?L?(?:TW)?'
+variant_attributes:
+  A: asymmetric travel costs (a full cost matrix)
+  MD: several depots
+  O: open routes (no return to the depot)
+  C: vehicle capacity (present in every variant)
+  B: backhauls, served after all linehauls of a route
+  MB: mixed backhauls, linehauls and backhauls in any order
+  L: route duration (distance) limit
+  TW: time windows and service times
+
+component_roles: [embedding, encoder, decoder, decision-head, feasibility]
+
+decoding_grid: [greedy, ensemble, sampling, beam-search, active-search, multi-start, augmentation]
+
+# Training and environment summaries; `not-stated`, which every optimizer list also allows, is not a word of the subject.
+sampling: [on-the-fly, fixed-dataset]
+distribution:
+  - uniform-unit-square
+  - clustered
+  - real-road
+  - random-matrix
+  - random-graph
+  - uniform-features
+  - other-generator
+  - benchmark-library
+optimizers: [adam, sgd, rmsprop, adafactor]
+
+# The neuro-solver taxonomy (content/wiki/methods/neuro-solver-taxonomy.md). Every neuro-CO paper carries each axis.
+solver_axes:
+  role: [construct, improve, predict-once, predict-multi, formulate, exact-assist]
+  learner: [task-model, domain-foundation-model, llm]
+  generation: [autoregressive, non-autoregressive, n-a]
+  composition: [standalone, divide-and-conquer, two-stage, construct-then-improve]
+  learned_output:
+    - node-or-edge-choice
+    - edge-scores
+    - move
+    - destroy-or-repair
+    - operator-choice
+    - search-parameters
+    - solver-decision
+    - heuristic-code
+    - formulation
+    - solution-text
+  generality: [single-problem, multi-problem, foundation]
+# Axes a paper carries only when they apply.
+solver_optional:
+  improve_scope: [small-neighbourhood, large-neighbourhood, population]
+  assist_kind:
+    - search-guidance
+    - latent-search
+    - heuristic-generation
+    - branching
+    - cutting-planes
+    - column-selection
+    - search-space-reduction
+
+# The order of each axis in the generated views.
+axis_order:
+  learner: [task-model, domain-foundation-model, llm]
+  generation: [autoregressive, non-autoregressive]
+  composition: [standalone, divide-and-conquer, two-stage, construct-then-improve]
+  learned_output:
+    - node-or-edge-choice
+    - edge-scores
+    - move
+    - destroy-or-repair
+    - operator-choice
+    - search-parameters
+    - solver-decision
+    - heuristic-code
+    - formulation
+    - solution-text
+  generality: [single-problem, multi-problem, foundation]
+
+# The solver types with a page of their own: the role, its short label and the page under content/wiki/methods/solver-types/.
+solver_pages:
+  - {role: construct, label: L2C, page: learned-solvers/constructive}
+  - {role: improve, label: L2I, page: learned-solvers/improvement}
+  - {role: predict-once, label: L2P-O, page: learning-assisted-search/predict-once}
+  - {role: predict-multi, label: L2P-M, page: learning-assisted-search/predict-repeatedly}

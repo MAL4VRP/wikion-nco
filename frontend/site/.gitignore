@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+dist-fixture/
+dist-fixture-base/
+
+# the root .gitignore ignores every lib/ folder (Python); src/lib holds site code
+!/src/lib/
+dist-real/
+dist-fixture-empty/

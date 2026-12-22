@@ -1,0 +1,46 @@
+name: Process a paper
+description: Say which paper you are adding, or ask for one to be added or listed.
+title: "Paper: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the open issues and pull requests for the same paper first. How a paper gets in, and who may add a page, is in the
+        [README](../blob/main/README.md#adding-a-paper).
+        A page with code is added by an author of the paper, or by a maintainer; anyone may list a paper or ask.
+
+        **This issue is visible to everyone who can see the repository.** Do not include private information or personal
+        contact details.
+  - type: input
+    id: link
+    attributes:
+      label: The paper
+      description: Title, and an arXiv link or the DOI of a copy under a Creative Commons licence. A paper with neither cannot be read here.
+    validations:
+      required: true
+  - type: dropdown
+    id: wanted
+    attributes:
+      label: What you want
+      options:
+        - I will add its page and code
+        - I will list it (a link and tags, no page)
+        - I ask for someone else to do it
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the paper
+      options:
+        - I am an author of the paper
+        - I am a maintainer and have the authors' authorization (say who and when below)
+        - I am a maintainer and see no rights issue
+        - None of these
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: For example, the authors' code, or the tags you expect.

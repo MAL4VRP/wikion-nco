@@ -1,0 +1,18 @@
+---
+// Every wiki page except the processed papers (src/pages/papers/[key].astro) and benchmarks (src/pages/benchmarks/[key].astro).
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { benchmarkKeyOf, paperKeyOf } from '../lib/papers';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('wiki')).filter((e) => !paperKeyOf(e) && !benchmarkKeyOf(e));
+  return entries.map((entry) => ({
+    params: { slug: entry.id === 'index' ? 'wiki' : entry.id.replace(/\/index$/, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<Page entry={entry} headings={headings}><Content /></Page>

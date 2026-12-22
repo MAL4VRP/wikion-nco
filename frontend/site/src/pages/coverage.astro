@@ -1,0 +1,16 @@
+---
+import Views from '../layouts/Views.astro';
+---
+<Views title="Coverage" here="coverage" heading="Coverage">
+  <div class="sel" id="sel" hidden></div><div class="ask" id="ask"></div><div id="out"></div>
+</Views>
+<script>
+  import D from '../data/data.json';
+  import renderMathInElement from 'katex/dist/contrib/auto-render.mjs';
+  import { tabs } from '../views/coverage.tabs.js';
+  import { runTabs } from '../views/runner.js';
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  declare const __SITE_REPO__: string;
+  const math = (el) => renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+  runTabs({ defer: (fn: () => void) => (document.readyState === 'complete' ? fn() : window.addEventListener('load', fn)), V: tabs(D, base, document, __SITE_REPO__), document, location, history, math });
+</script>

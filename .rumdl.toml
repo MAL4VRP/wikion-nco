@@ -1,0 +1,17 @@
+# Markdown lint and format (rumdl, version pinned in pyproject.toml) for content/wiki/, docs/, core/, nco/, AGENTS.md and the READMEs.
+# Write a page, then format it: `uv run rumdl fmt <file>` (on a paper branch only content/wiki/papers/<key>.md, no generator).
+# CI and tools/check_all.sh only check (`rumdl check` and `rumdl fmt --check`, no paths: `include` below).
+[global]
+include = ["content/wiki/**/*.md", "docs/**/*.md", "core/**/*.md", "nco/**/*.md", "AGENTS.md", "README.md", "CONTRIBUTING.md", "RIGHTS.md", "tests/README.md"]
+disable = [
+    "MD013",  # line length: pages wrap prose at 120, and generated tables are long by design
+    "MD025",  # single H1: rumdl counts the frontmatter `title:` as an H1 and would demote every `#` heading
+    "MD067",  # footnote order: tools/build_views.py appends missing definitions at the end of a page
+    "MD038",  # spaces inside code spans: they can carry meaning (`git log *` vs ` *`); never rewrite code
+]
+
+[per-file-ignores]
+# The project README opens with a centred HTML banner on purpose.
+"README.md" = ["MD033", "MD041"]
+# Folded sections and line breaks in diagrams.
+"docs/ARCHITECTURE.md" = ["MD033"]

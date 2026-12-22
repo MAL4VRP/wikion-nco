@@ -1,0 +1,40 @@
+---
+import '../styles/views.css';        // the data-view components are styled by the scoped .views rules
+// The summary of a benchmark or library, above its wiki text: trust, what it gives, and the problems it covers. Read from data.json.
+import { getCollection } from 'astro:content';
+import data from '../data/data.json';
+import tips from '../data/tips.json';
+import { helpers } from '../views/common.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { bdg, trustReason, historySince } = helpers(data, base);
+declare const __SITE_REPO__: string;
+const b = data.benchmarks.find((x: { key: string }) => x.key === Astro.props.benchmark)!;
+const history = historySince(b, __SITE_REPO__, 'benchmarks');
+// a problem links to its page when the wiki has one; its full name is the page's title, else the name the wiki records for it
+const pages = new Map((await getCollection('wiki')).filter((e) => e.id.startsWith('problems/')).map((e) => [e.id.split('/').pop()!.toLowerCase(), e]));
+const tags = (tips as { problem_tags?: Record<string, string> }).problem_tags ?? {};
+const names = (b as { problem_names?: Record<string, string> }).problem_names ?? {};
+// one page can carry several tags (prize-collecting.md: op, pctsp, spctsp): tips.json maps each tag to its page's file name
+const problems = b.problems.map((name: string) => {
+  const page = pages.get((tags[name.toLowerCase()] ?? name).toLowerCase());
+  return { name, id: page?.id, full: (page?.data.title as string | undefined) ?? names[name] ?? '' };
+});
+---
+<section class="views glance" id="glance">
+  <div class="sub" style="margin:6px 0 14px"><Fragment set:html={bdg(b)} /></div>   <!-- a div, not a p: the badge's hover card holds a div -->
+  <p class="msg trustwhy"><Fragment set:html={trustReason(b)} /> {history && <Fragment set:html={history + ' · '} />}<a href={`${base}/coverage/#trust`}>What the levels mean</a></p>
+  <div class="grid"><table><tbody>
+    {b.contrib.length > 0 && <tr><td style="width:150px;color:var(--mut)">Gives</td><td>{b.contrib.map((x: string) => <span class="cell">{x}</span>)}</td></tr>}
+    {b.domains.length > 0 && <tr><td style="width:150px;color:var(--mut)">Domain</td><td>{b.domains.map((x: string) => <span class="cell">{x}</span>)}</td></tr>}
+    {problems.length > 0 && <tr><td style="width:150px;color:var(--mut)">Problems</td><td><a href="#problems">{problems.length} listed below</a></td></tr>}
+  </tbody></table></div>
+</section>
+{problems.length > 0 && (
+  <section class="views" id="problems">
+    <h2>Problems</h2>
+    <div class="grid"><table><tbody>
+      {problems.map((p) => <tr><td style="width:150px"><span class="cell">{p.name}</span></td><td>{p.id ? <a href={`${base}/${p.id}/`}>{p.full || p.name}</a> : p.full}</td></tr>)}
+    </tbody></table></div>
+    <p class="msg">A problem without a link has no page yet: a page is added with the first processed paper that gives a method for it.</p>
+  </section>
+)}

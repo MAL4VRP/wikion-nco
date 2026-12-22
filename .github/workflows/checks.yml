@@ -1,0 +1,44 @@
+name: checks
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: Source-only paper PR consistency
+        run: uv run python tools/check_paper_pr.py
+      - name: Markdown lint and format (rumdl; files listed by `include` in .rumdl.toml)
+        run: uv run rumdl check --no-cache && uv run rumdl fmt --check --no-cache
+
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: Install the environment (CPU PyTorch)
+        run: uv sync
+      - name: Validate content/code/ (nco/rules/code-rules.md)
+        run: uv run python nco/tools/validate_code.py
+      - name: Lint
+        run: uv run ruff check
+      - name: Format (ruff format --check)
+        run: uv run ruff format --check
+      - name: Tests (smoke tests and tiny training runs)
+        run: uv run pytest
+

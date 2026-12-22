@@ -1,0 +1,89 @@
+name: paper-pr-policy
+
+# Paper PRs are source-only: `content/wiki/papers/<key>.md` and `content/code/<key>/`, nothing else
+# (core/workflows/pull-request-review.md, section 3). A PR that commits derived files conflicts with main as soon as
+# another PR is merged, and GitHub does not run `pull_request` workflows on a PR with conflicts, so this runs on
+# `pull_request_target`: it checks out the BASE branch only, reads the PR's metadata and file list through the API and
+# never runs the PR's code. Titles and bodies are read inside Python from gh's JSON, never interpolated into a shell.
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: paper-pr-policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # A structure PR holds the pages and tables a paper needs and merges before it (core/workflows/pull-request-review.md,
+  # section 3). Labelled from the branch name, like a paper PR; no checkout, and a missing label does not fail the run.
+  structure-label:
+    if: startsWith(github.event.pull_request.head.ref, 'structure/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Label the structure PR
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --add-label structure
+  policy:
+    if: startsWith(github.event.pull_request.head.ref, 'paper/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5  # the base branch: trusted code
+      # Every paper PR carries the `paper` label, decided from the branch name by this job's `if:`, so it
+      # works for any agent tool and for a PR opened by hand. The label must exist in the repository. A failure here
+      # never fails the policy check.
+      - name: Label the paper PR
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --add-label paper
+      - name: Check the paper PR policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -o pipefail
+          python tools/check_pr_policy.py --pr "$PR_NUMBER" | tee verdict.txt
+      - name: Comment the files to remove
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file verdict.txt --edit-last --create-if-none
+  # A listed PR holds entries of the two listed files and nothing else (tools/check_pr_policy.py). It runs like the
+  # paper job: the base branch is checked out, and the PR's code is never run.
+  listed-policy:
+    if: startsWith(github.event.pull_request.head.ref, 'listed/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5  # the base branch: trusted code
+      - name: Label the listed PR
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --add-label listed
+      - name: Check the listed PR policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -o pipefail
+          python tools/check_pr_policy.py --pr "$PR_NUMBER" | tee verdict.txt
+      - name: Comment the files to remove
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file verdict.txt --edit-last --create-if-none

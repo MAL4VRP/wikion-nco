@@ -1,0 +1,28 @@
+---
+import '../styles/views.css';        // the data-view components are styled by the scoped .views rules
+// The summary of a processed paper, above its wiki text: facets, trust, code and reproduction. Everything is read from data.json
+// (made from the paper's frontmatter by frontend/tools/extract_data.py) and rendered at build time.
+import data from '../data/data.json';
+import { helpers } from '../views/common.js';
+const { paper } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { arr, esc, bdg, trustReason, historySince } = helpers(data, base);
+declare const __SITE_REPO__: string;
+const history = historySince(paper, __SITE_REPO__);
+const F = paper.facets, c = paper.cov;
+const groups = [['Problems', arr(F.problems)], ['Domain', arr(F.domains)], ['Geometry', arr(F.geometry)], ['Agents', arr(F.agents)],
+  ['Solver role', arr(F.solver?.role)], ['Learner', arr(F.solver?.learner)], ['Generation', arr(F.solver?.generation)],
+  ['Training', arr(F.training?.paradigm)], ['Inference', arr(F.inference)], ['Fleet', arr(F.environment?.fleet)],
+  ['Reward', arr(F.environment?.reward)], ['Instances', arr(F.environment?.instances)],
+  ['Components', Object.entries(F.components || {}).flatMap(([r, b]) => arr(b).map((x) => r + ': ' + x))]].filter((g) => g[1].length);
+const repro = c.result_rows
+  ? `<span class="cell ${c.repro.reproduced ? 'b-ok' : 'b-mut'}" title="partial: not every column or not the whole test set">${c.repro.reproduced} of ${c.result_rows} rows reproduced${c.repro.partial ? ', ' + c.repro.partial + ' partial' : ''}</span>` : '';
+const code = c.code_files.length ? `<span class="cell">code: ${c.code_files.length} files</span>` : '<span class="cell b-mut">no code</span>';
+---
+<section class="views glance" id="glance">
+  <div class="sub" style="margin:6px 0 14px"><Fragment set:html={bdg(paper)} /> <Fragment set:html={code + (repro ? ' ' + repro : '')} /></div>   <!-- a div, not a p: the badge's hover card holds a div -->
+  <p class="msg trustwhy"><Fragment set:html={trustReason(paper)} /> {history && <Fragment set:html={history + ' · '} />}<a href={`${base}/coverage/#trust`}>What the levels mean</a></p>
+  <div class="grid"><table><tbody>
+    {groups.map(([k, v]) => <tr><td style="width:150px;color:var(--mut)">{k}</td><td>{v.map((x: string) => <span class="cell">{x}</span>)}</td></tr>)}
+  </tbody></table></div>
+</section>

@@ -1,0 +1,13 @@
+---
+// A page of the data views: a heading, a sentence, and the view in the slot. Styles are scoped under `.views` (styles/views.css).
+import '../styles/views.css';
+import Base from './Base.astro';
+const { title, here, heading, sub } = Astro.props;
+---
+<Base title={title} here={here}>
+  <main class="views vmain">
+    {heading && <h1>{heading}</h1>}
+    {sub && <p class="sub">{sub}</p>}
+    <slot />
+  </main>
+</Base>

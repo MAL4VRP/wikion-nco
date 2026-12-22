@@ -1,0 +1,2 @@
+# Pages and code folders written before core/workflows/paper-analysis.md, "Rights to sources" (2026-12-05).
+# tools/check_sources.py does not ask them for the record. Remove a line when it is no longer needed; add none.

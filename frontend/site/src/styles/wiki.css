@@ -1,0 +1,41 @@
+/* Wiki pages: sidebar, page meta and the rendered Markdown (.prose). Global styles are in base.css. */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1400px;margin:0 auto;padding:0 24px}
+.side{font-size:13.5px;position:sticky;top:var(--header-h,64px);align-self:start;max-height:calc(100vh - var(--header-h,64px) - 10px);overflow:auto;padding:16px 0}
+.side summary{cursor:pointer;font-weight:600;text-transform:uppercase;font-size:11.5px;letter-spacing:.06em;color:var(--mut);margin:10px 0 4px}
+.side ul{list-style:none;margin:0 0 6px;padding:0}.side li a{display:block;padding:2px 0 2px 8px;color:var(--fg);border-left:2px solid transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side li a[aria-current]{color:var(--acc);border-left-color:var(--acc);font-weight:600}
+.side li.sub{margin-top:6px}.side li.sub summary{display:flex;align-items:baseline;gap:6px;margin:0;padding:2px 0 2px 8px;font-size:inherit;letter-spacing:normal;text-transform:none;color:var(--fg)}.side li.sub summary::before{content:'▸';color:var(--mut);font-size:11px}.side li.sub details[open]>summary::before{content:'▾'}.side li.sub summary::-webkit-details-marker{display:none}.side li.sub summary a{padding:0;border:0}.side ul ul{padding-left:12px;margin:0}
+.shell main{padding:20px 0 80px;min-width:0}
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px;font-size:12px;color:var(--mut)}
+.pill{border:1px solid var(--line);border-radius:6px;padding:0 7px}.pill.ok{background:var(--acc-s);color:var(--acc);border-color:transparent}
+.prose{max-width:980px}
+.prose h1{font-size:30px;letter-spacing:-.02em;line-height:1.2;margin:.3em 0 .5em}
+.prose h2{font-size:22px;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+.prose h3{font-size:17px;margin:1.4em 0 .3em}
+.prose code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+.prose pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow:auto}.prose pre code{background:none;padding:0}
+.prose blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}
+.tablewrap{overflow:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px}
+.prose table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+.prose th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:var(--card);position:sticky;top:0}
+.prose tr:last-child td{border-bottom:0}
+.prose .footnotes{font-size:13.5px;color:var(--mut);margin-top:3em}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
+
+
+
+.prose.haslead>h1:first-child{display:none}
+h1.lead{font-size:30px;letter-spacing:-.02em;line-height:1.2;margin:.3em 0 .4em}
+
+/* the page of a processed paper (layouts/Paper.astro) */
+.pmain{padding:20px 0 80px;min-width:0}
+.crumb{font-size:13px;color:var(--mut);margin:0 0 6px}.crumb select{padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;font-size:13px;max-width:100%}
+/* paper page header: the picker and its two links, spaced apart; a link moves to the next line whole */
+.pmain .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}.pmain .crumb a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.ptoc li a.on{color:var(--acc);border-left-color:var(--acc);font-weight:600}
+.pmain :is(h1,h2){scroll-margin-top:calc(var(--header-h,64px) + 20px)}
+.prose :is(h1,h2,h3,h4){scroll-margin-top:calc(var(--header-h,64px) + 16px)}
+.ptoc li.dis span{display:block;padding:2px 0 2px 8px;color:var(--mut);opacity:.45;border-left:2px solid transparent;cursor:default;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptoc-other{margin:16px 0 4px;padding:12px 0 0 8px;border-top:1px solid var(--line);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}

@@ -1,0 +1,66 @@
+[project]
+name = "wikion"
+version = "0.1.0"
+description = "Wikion: a Neuro-CO knowledge wiki with self-contained PyTorch reimplementations of the processed papers."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0.3",
+    "torch>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "rumdl==0.3.6",
+]
+
+[tool.uv]
+# The repository is not a Python package: the scripts in content/code/ are run directly (`uv run python content/code/<key>/train.py`).
+package = false
+
+# CPU builds of PyTorch, so that the environment and the tests work on any machine and in CI.
+# For a CUDA build, remove these two sections or point the index to the matching CUDA wheel URL.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["nco/tests", "tests/tools", "tests/test_boundary.py", "tests/test_topic_names.py"]
+pythonpath = ["."]  # core and nco are imported by full name from the repository root
+addopts = "-q"
+markers = ["slow: short training runs (deselect with -m 'not slow')"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+include = ["content/code/**/*.py", "core/**/*.py", "nco/**/*.py", "tests/**/*.py", "tools/**/*.py"]
+
+[tool.ruff.lint]
+# E/F/W: pycodestyle and pyflakes; B: bugbear; UP: modern syntax for py310; SIM, C4, RET, PIE, PERF:
+# simpler and idiomatic constructs; ARG: unused arguments; RUF100: stale noqa comments.
+select = ["E", "F", "W", "B", "UP", "SIM", "C4", "RET", "PIE", "PERF", "ARG", "RUF100",
+          # nco/rules/code-style.md: a docstring on public classes and functions, annotated public signatures
+          "D101", "D103", "ANN001", "ANN201"]
+ignore = [
+    "E731",  # a named lambda is clearer than a nested def for one-line helpers
+    "ARG002",  # methods keep the signatures of the official modules (weight loading) and of the env interface
+    "ARG004",  # stub classes of the restricted unpicklers accept any arguments
+    "PERF401",  # an explicit loop reads better when it collects error messages under a condition
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Docstring and annotation rules apply to every folder of content/code/; the tools and the tests are exempt.
+# content/code/RLOPTW_Gama_2021/ is the exemplar.
+"tools/**/*.py" = ["D101", "D103", "ANN001", "ANN201"]
+"tests/**/*.py" = ["D101", "D103", "ANN001", "ANN201"]
+"nco/**/*.py" = ["D101", "D103", "ANN001", "ANN201"]
+
+[tool.ruff.lint.flake8-comprehensions]
+allow-dict-calls-with-keyword-arguments = true  # dict(lr=..., batch=...) reads well for configuration tables

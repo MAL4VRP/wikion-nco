@@ -1,0 +1,64 @@
+- key: RL4CO_Berto_2025
+  title: 'RL4CO: An Extensive Reinforcement Learning for Combinatorial Optimization Benchmark (Berto et al.)'
+  year: 2025
+  source: https://arxiv.org/abs/2306.17100v6
+  contrib:
+  - library
+  - results
+  environments:
+  - tsp
+  - cvrp
+  - vrptw
+  - OVRP
+  - VRPB
+  - VRPL
+  - OVRPTW
+  - OVRPB
+  - OVRPL
+  - VRPBL
+  - VRPBTW
+  - VRPLTW
+  - OVRPBL
+  - OVRPBTW
+  - OVRPLTW
+  - VRPBLTW
+  - OVRPBLTW
+  - mtvrp
+  - op
+  - pctsp
+  - pdp
+  - jssp
+  - fjsp
+  - ffsp
+  - dpp
+  - mdpp
+  - flp
+  - max-coverage
+  - atsp
+  - mtsp
+  - skill-vrp
+  - smtwtp
+  - spctsp
+  stated_in: as listed in arXiv v6, Section 4.1 and Appendix B; the paper counts 27 environments in four areas (routing, scheduling, electronic design automation, graph) and says that ATSP, mTSP, Skill-VRP, SMTWTP and SPCTSP (Appendix B.5) are implemented but not fully benchmarked and not in that count; the 16 VRP variants (including CVRP) are the one multi-task VRP environment of Appendix B.1.6; DPP (Appendix B.3.1) is described, and the paper does not say whether it is in the count
+  read: abstract and Sections 1 to 7, Appendix B in full, and Appendices A, C, D and E searched for environment names and counts
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:58:05+00:00'
+- key: SVRPBench_Heakl_2025
+  title: 'SVRPBench: A Realistic Benchmark for Stochastic Vehicle Routing Problem (Heakl et al.)'
+  year: 2025
+  source: https://arxiv.org/abs/2505.21887v2
+  contrib:
+  - dataset
+  - results
+  environments:
+  - cvrp
+  - vrptw
+  - svrp
+  - MDVRP
+  - MDVRPTW
+  stated_in: 'as stated in arXiv v2, Section 5 (opening paragraph): two problem types (CVRP and TWVRP, the source''s name in Section 5 for the time-window problem; also written TWCVRP in Table 3 and VRPTW in Appendix D.1) crossed with single or multi depot and single or multi vehicle, all under the stochastic travel times of Section 2 (stated in Section 5.1); MDVRP and MDVRPTW are the multi-depot settings of those two, names the source does not use; Section 3 gives 1-2 depots for small and 2-3 for medium instances and no depot count for large; the RL baselines were trained on single-depot, single-vehicle cases only (Section 5, opening paragraph)'
+  read: full text of arXiv v2 (HTML) including Appendices A to D; figures, the linked repository and the dataset not opened
+  checked:
+    by: claude-code/claude-sonnet-5-5#second-agent
+    at: '2026-12-12T20:57:49+00:00'

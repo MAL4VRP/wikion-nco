@@ -1,0 +1,2 @@
+# The lines of core that name the topic (tests/test_boundary.py), one `path: line` each. The list is empty: core names
+# no topic word. A new line is reworded, not added here. A comment is a line that starts with # in its first column.
