@@ -205,7 +205,7 @@ def main():
     keys = sys.argv[1:] or sorted(p.stem for p in (ROOT / "content" / "meta" / "models").glob("*.json"))
     prev = OUT_DIR / "model-graphs.json"
     old = json.loads(prev.read_text())["models"] if sys.argv[1:] and prev.exists() else {}  # a partial run keeps the others
-    out = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    out = {"generated": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
            "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
            "torch": torch.__version__,
            "note": "Traced with torchview from this repository's reimplementation (content/code/<key>/), through its own build_model and "

@@ -43,7 +43,7 @@ def test_trust(verified, tier, current):
 
 
 def test_date_only_timestamps_are_utc_start_of_day():
-    assert bv.to_instant(datetime.date(2026, 11, 20)) == datetime.datetime(2026, 11, 20, tzinfo=datetime.timezone.utc)
+    assert bv.to_instant(datetime.date(2026, 11, 20)) == datetime.datetime(2026, 11, 20, tzinfo=datetime.UTC)
     assert bv.to_instant("2026-11-20") < bv.to_instant(GEN["at"])
 
 

@@ -164,7 +164,7 @@ Other ways to help, and how the agents are set up, are in [CONTRIBUTING.md](CONT
 <details>
 <summary>Set up, smoke test, build the site</summary>
 
-The code and checks use [uv](https://docs.astral.sh/uv/) and CPU PyTorch. Windows is not tested.
+The code and checks use [uv](https://docs.astral.sh/uv/), Python 3.11 or later and CPU PyTorch. Windows is not tested.
 
 ```bash
 uv sync

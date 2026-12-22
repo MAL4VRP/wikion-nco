@@ -142,7 +142,7 @@ def parse_frontmatter(fm_text: str, path: Path) -> dict:
 
 # 4.8, "Moving down": a paper page can always become a listed entry. Pages written before this rule keep the pages they
 # are (they carry no `described_in`) until they are written again.
-DESCRIBED_IN_FROM = datetime.datetime(2026, 12, 18, tzinfo=datetime.timezone.utc)
+DESCRIBED_IN_FROM = datetime.datetime(2026, 12, 18, tzinfo=datetime.UTC)
 
 
 def check_movable(path: Path, fm: dict) -> None:
@@ -460,9 +460,9 @@ def check_box_tags(path: Path, fm: dict, text: str) -> None:
 def to_instant(value) -> datetime.datetime:
     """An OKF timestamp: date-time with offset, or date-only (UTC start of day, OKF 0.3 §5)."""
     if isinstance(value, datetime.datetime):
-        return value if value.tzinfo else value.replace(tzinfo=datetime.timezone.utc)
+        return value if value.tzinfo else value.replace(tzinfo=datetime.UTC)
     if isinstance(value, datetime.date):
-        return datetime.datetime(value.year, value.month, value.day, tzinfo=datetime.timezone.utc)
+        return datetime.datetime(value.year, value.month, value.day, tzinfo=datetime.UTC)
     return to_instant(datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00")))
 
 
@@ -2672,7 +2672,7 @@ def text_check_view(fm: dict, keys: list[str], papers: dict, listed: dict, page:
     last = max(current, key=lambda e: to_instant(e["at"]))
     when = to_instant(last["at"])
     who = "a person" if str(last["by"]).startswith("human:") else "an AI agent"
-    line = f"Text last checked {when.astimezone(datetime.timezone.utc).date().isoformat()} by {who}."
+    line = f"Text last checked {when.astimezone(datetime.UTC).date().isoformat()} by {who}."
     since = []
     for key in sorted(dict.fromkeys(keys)):
         if key in papers:
@@ -3514,7 +3514,7 @@ def assemble_from_agents(papers: dict) -> str:
 def assemble() -> int:
     """Assemble the shared bookkeeping files from the paper pages, then build the views."""
     papers = load_papers()
-    today = datetime.datetime.now(datetime.timezone.utc).date()
+    today = datetime.datetime.now(datetime.UTC).date()
     for key, fm in papers.items():
         check_dates(PAPERS / f"{key}.md", fm, today)
     in_actions = os.environ.get("GITHUB_ACTIONS")
