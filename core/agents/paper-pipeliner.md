@@ -47,7 +47,12 @@ correction, with section 2 of the pull request workflow for the changed claims, 
    explicit approval, given in a later request.
 2. **Integration** - role `knowledge-curator`, workflow `core/workflows/knowledge-integration.md`, from the approved
    analysis only. Ends with the paper page carrying its bookkeeping fields and `uv run python tools/check_paper_pr.py`
-   passing on a temporary assembled copy. The backlog removal happens after merge.
+   passing on a temporary assembled copy. The backlog removal happens after merge. **If the approved analysis names a
+   shared page that does not exist yet**, write that page first, in a structure pull request on `structure/<name>` (the
+   topic's integration step says which pages go in it), checked in two passes (the validator's role), and make the paper
+   branch only after a maintainer has merged it. Tell the human this when you stop. Once the structure pull request is
+   on `main`, a new request resumes this stage for the paper's own page; the status is still `awaiting approval`, so that
+   request must say again that the analysis is approved.
 3. **Topic stage** - the topic's own stage, if it has one, with the roles, workflow and checks it names.
 4. **Validation** - role `scientific-validator`, `core/workflows/pull-request-review.md` section 2; give it the analysis
    with its list of the files read. **It must run in a
@@ -90,4 +95,4 @@ See `core/workflows/knowledge-integration.md`, "Recording token usage".
 
 End every run with: the stage reached, what was done, the tokens used per stage (only where reported and shared), the checks run and
 their outcome, open `TODO`s, and what the
-human must do next (approve the analysis, start validation, ask for the commit).
+human must do next (approve the analysis, start validation, open the structure pull request and wait for its merge, ask for the commit).
