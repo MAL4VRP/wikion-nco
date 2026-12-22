@@ -125,7 +125,8 @@ Markdown file of `core/` has a row, and `tests/test_boundary.py` that no file of
 
 - **Never commit unless the user asks.** The user pushes `main`. Never push `main`, never force-push,
   never rewrite history. The only push an agent may make is a paper branch, or a benchmark branch
-  (`benchmark/<key>`), per the next rule.
+  (`benchmark/<key>`), per the next rule, to `origin`: a contributor who is not a maintainer pushes it to their own
+  fork and opens the pull request from there.
 - **Papers go through a branch `paper/<key>`, one commit per paper, and a reviewed pull request, never straight to
   `main`.** The procedure (branch, commit contents, message, PR title and body, independent validation) is in
   [`core/workflows/pull-request-review.md`](core/workflows/pull-request-review.md). Never merge a PR.

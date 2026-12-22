@@ -62,20 +62,23 @@ Parts that each topic writes for itself have fixed names here; `AGENTS.md`, "Top
 ## 3. Branch, commit and pull request
 
 - **New papers go through a branch and a reviewed pull request, never straight to `main`.**
-  - Process each paper on its own branch, `paper/<key>`, created from an up-to-date `main`.
+  - Process each paper on its own branch, `paper/<key>`, created from an up-to-date `main` (in a fork, sync the fork's `main` with the upstream repository first).
   - When the user asks to commit, make that paper's single commit (see below) on that branch, run
     `uv run python tools/check_paper_pr.py` and the checks of section 1, push **only that branch**
-    (`git push -u origin paper/<key>`), and open a pull request into `main` that requests review.
+    (`git push -u origin paper/<key>`; for a contributor who is not a maintainer `origin` is their own fork), and open a
+    pull request into `main` of the upstream repository that requests review.
     - **Title:** `Process paper <key>` (on a correction, what the topic's pull request rules give).
     - **Body:** what was verified, the categories, what the topic's pull request rules add, open `TODO`s, the
       validator's report, and the agent that processed the paper. Record fresh evidence for every completion claim:
       command, exit code, commit SHA and the location of the relevant output. Never write "should pass" for a check that
       was not run.
     - With the `gh` CLI: `gh pr create --base main --head paper/<key> …`, adding `--reviewer` when the
-      user names a reviewer.
+      user names a reviewer. From a fork, name the upstream repository and the fork's owner:
+      `gh pr create --repo <upstream owner>/<repository> --base main --head <your-account>:paper/<key> …`.
     - Without `gh`: give the user the compare URL to open it,
       `https://github.com/<owner>/<repository>/compare/main...paper/<key>?expand=1` (the owner and repository of
-      `git remote get-url origin`).
+      `git remote get-url origin`). From a fork, `origin` is the fork, so use the upstream repository and the fork's
+      owner: `https://github.com/<upstream owner>/<repository>/compare/main...<your-account>:paper/<key>?expand=1`.
   - **Never merge the PR, and never commit paper work to `main`.** Merging is the human reviewer's
     decision.
   - Changes that are not paper processing (rules, project docs) follow the user's instruction for
