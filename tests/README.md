@@ -198,7 +198,7 @@ fails. It checks:
 - **Markdown format** (`rumdl` 0.3.6, `.rumdl.toml`; run by `tools/check_paper_pr.py` for `content/wiki/`, by CI and
   `tools/check_all.sh` for every file its `include` lists, by the `regenerate-derived` workflow for the derived
   pages; tested in `tests/tools/test_markdown_format.py`): `content/wiki/`, `docs/`, `core/`, `nco/`, `AGENTS.md`, `README.md`,
-  `CONTRIBUTING.md`, `RIGHTS.md` and `tests/README.md` pass `rumdl check` and `rumdl fmt --check` with MD013, MD025, MD067 and MD038 off (`CLAUDE.md` and
+  `CONTRIBUTING.md`, `RIGHTS.md`, `SECURITY.md` and `tests/README.md` pass `rumdl check` and `rumdl fmt --check` with MD013, MD025, MD067 and MD038 off (`CLAUDE.md` and
   `content/meta/` are not covered); formatting never changes math, frontmatter, headings, code spans or generated blocks;
   the workflow pins the same rumdl version as `pyproject.toml`.
 - **The site's inputs** (tested in `tests/tools/test_site_inputs.py`): what the wiki's checks and the site's data

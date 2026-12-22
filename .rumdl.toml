@@ -2,7 +2,7 @@
 # Write a page, then format it: `uv run rumdl fmt <file>` (on a paper branch only content/wiki/papers/<key>.md, no generator).
 # CI and tools/check_all.sh only check (`rumdl check` and `rumdl fmt --check`, no paths: `include` below).
 [global]
-include = ["content/wiki/**/*.md", "docs/**/*.md", "core/**/*.md", "nco/**/*.md", "AGENTS.md", "README.md", "CONTRIBUTING.md", "RIGHTS.md", "tests/README.md"]
+include = ["content/wiki/**/*.md", "docs/**/*.md", "core/**/*.md", "nco/**/*.md", "AGENTS.md", "README.md", "CONTRIBUTING.md", "RIGHTS.md", "SECURITY.md", "tests/README.md"]
 disable = [
     "MD013",  # line length: pages wrap prose at 120, and generated tables are long by design
     "MD025",  # single H1: rumdl counts the frontmatter `title:` as an H1 and would demote every `#` heading
