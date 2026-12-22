@@ -36,7 +36,7 @@ I approve the analysis of [key][, with these corrections: …]. Continue the pip
 ```
 
 or reject it (`I reject [key]: [reason].`), which leaves the paper in the backlog as `rejected` with the reason in its
-note. After approval the agent integrates the paper, writes its code, has it validated in a separate context, and
+note. If the analysis says that a problem, component or results table has no page yet, approving it includes writing that page, in its own `structure/<name>` pull request, which is merged before the paper's. After approval the agent integrates the paper, writes its code, has it validated in a separate context, and
 commits only as the first message said.
 
 ## 3. List a paper only

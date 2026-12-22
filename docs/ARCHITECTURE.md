@@ -66,10 +66,14 @@ flowchart TD
 ```mermaid
 flowchart LR
   a(research-analyst<br>reads):::writer --> g(you approve):::person --> w(curator writes the page,<br>implementer the code):::writer --> v(code-reviewer and<br>validator check):::checker --> p(you ask for<br>the pull request):::person --> m(maintainer<br>merges):::person
+  g -.-> s("only if a problem, component<br>or table has no page:<br>its structure PR merges first, path E"):::optional -.-> w
   classDef person fill:#e0a458,stroke:#e0a458,stroke-width:2px,color:#0b1020
   classDef writer fill:#7b9bff,stroke:#7b9bff,stroke-width:2px,color:#0b1020
   classDef checker fill:transparent,stroke:#7b9bff,stroke-width:3px
+  classDef optional fill:transparent,stroke:#8a9099,stroke-width:2px
 ```
+
+If the analysis says the paper needs a problem, component or results table that has no page yet, that page goes in its own `structure/<name>` pull request (path E), which a maintainer merges before the paper's pull request. The analyst states it in the proposal, before you approve.
 
 #### B. List a paper (anyone) · `listed/<name>`
 

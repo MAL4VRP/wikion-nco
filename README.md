@@ -131,6 +131,8 @@ approve. You then open the pull requests, from your own fork of this repository:
 added by the paper's authors, or by a maintainer with their authorization or where there is no rights issue
 ([who may add a page](nco/workflows/paper-steps.md#who-may-add-a-page)). Anyone may list a paper that has no page.
 
+If the paper needs a problem, component or results table that has no page yet, that page goes first, in its own pull request, and the paper's pull request follows once a maintainer has merged it. The agent says so in its analysis, before you approve.
+
 <details>
 <summary>The request, the steps and listing a paper</summary>
 
