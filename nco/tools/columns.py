@@ -187,9 +187,9 @@ def instant(value) -> datetime.datetime | None:
     """An OKF timestamp as a moment, or None when it is not one."""
     try:
         if isinstance(value, datetime.datetime):
-            return value if value.tzinfo else value.replace(tzinfo=datetime.timezone.utc)
+            return value if value.tzinfo else value.replace(tzinfo=datetime.UTC)
         if isinstance(value, datetime.date):
-            return datetime.datetime(value.year, value.month, value.day, tzinfo=datetime.timezone.utc)
+            return datetime.datetime(value.year, value.month, value.day, tzinfo=datetime.UTC)
         return instant(datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00")))
     except ValueError:
         return None

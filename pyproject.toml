@@ -1,9 +1,9 @@
 [project]
 name = "wikion"
-version = "0.1.0"
+version = "0.2.0"
 description = "Wikion: a Neuro-CO knowledge wiki with self-contained PyTorch reimplementations of the processed papers."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.24",
     "pyyaml>=6.0.3",
@@ -39,11 +39,11 @@ markers = ["slow: short training runs (deselect with -m 'not slow')"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 include = ["content/code/**/*.py", "core/**/*.py", "nco/**/*.py", "tests/**/*.py", "tools/**/*.py"]
 
 [tool.ruff.lint]
-# E/F/W: pycodestyle and pyflakes; B: bugbear; UP: modern syntax for py310; SIM, C4, RET, PIE, PERF:
+# E/F/W: pycodestyle and pyflakes; B: bugbear; UP: modern syntax for py311; SIM, C4, RET, PIE, PERF:
 # simpler and idiomatic constructs; ARG: unused arguments; RUF100: stale noqa comments.
 select = ["E", "F", "W", "B", "UP", "SIM", "C4", "RET", "PIE", "PERF", "ARG", "RUF100",
           # nco/rules/code-style.md: a docstring on public classes and functions, annotated public signatures

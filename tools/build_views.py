@@ -6,6 +6,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+if sys.version_info < (3, 11):  # noqa: UP036 (this entry point also runs without the project environment)
+    sys.exit("Python 3.11 or later is required (pyproject.toml: requires-python).")
+
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "wikion.yaml").is_file())
 sys.path.insert(0, str(ROOT))
 from nco.tools.build_views import main  # noqa: E402

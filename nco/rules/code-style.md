@@ -9,7 +9,7 @@ by the `code-reviewer` role (`nco/agents/code-reviewer.md`). The exemplar folder
 
 - **Format:** `uv run ruff format`; CI runs `uv run ruff format --check` (line length 120). Do not format by hand.
 - **Lint:** `uv run ruff check` with the rule set in `pyproject.toml`. It covers pyflakes, pycodestyle, bugbear, modern
-  py310 syntax (`UP`), simpler constructs (`SIM`, `C4`, `RET`, `PIE`), unused arguments of functions (`ARG`) and,
+  py311 syntax (`UP`), simpler constructs (`SIM`, `C4`, `RET`, `PIE`), unused arguments of functions (`ARG`) and,
   in `content/code/`, docstrings (`D101`, `D103`) and annotations (`ANN001`, `ANN201`).
 - `zip(..., strict=True)` wherever the lengths must match, which is almost always.
 

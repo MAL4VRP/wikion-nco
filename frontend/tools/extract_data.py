@@ -209,7 +209,7 @@ code_line = next((l for l in out2.splitlines() if "folders checked" in l), out2.
 by_hand = hand_checked((ROOT / "core/rules/verification-checklist.md").read_text())
 sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 # Were files the checks read different from that commit? build_data.sh asks before it assembles (which itself rewrites files).
-checks = {"commit": sha, "uncommitted": {"yes": True, "no": False}.get(os.environ.get("SITE_DATA_UNCOMMITTED")), "assembled": os.environ.get("SITE_DATA_ASSEMBLED") == "yes", "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "docs_ok": rc == 0, "groups": groups, "code_ok": rc2 == 0, "code_line": code_line.strip(), "by_hand": by_hand,
+checks = {"commit": sha, "uncommitted": {"yes": True, "no": False}.get(os.environ.get("SITE_DATA_UNCOMMITTED")), "assembled": os.environ.get("SITE_DATA_ASSEMBLED") == "yes", "at": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"), "docs_ok": rc == 0, "groups": groups, "code_ok": rc2 == 0, "code_line": code_line.strip(), "by_hand": by_hand,
           "not_run": ["ruff", "pytest (smoke tests and short training runs)"]}
 
 data = {"checks": checks, "papers": papers, "benchmarks": benchmarks, "listed": listed, "listed_benchmarks": listed_benchmarks, "results": results_all, "backlog": backlog, "counts": reg["counts"], "ideas": ideas}
