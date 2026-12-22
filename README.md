@@ -127,7 +127,7 @@ If you find an error, please open an issue that names the page and the source.
 Open the repository with a coding agent that reads [`AGENTS.md`](AGENTS.md) and send it the request in
 [the paper pipeline prompts](content/meta/paper-analysis-prompt.md). It names one paper, by arXiv link, DOI, PDF or
 title; the agent reads the paper and its code, shows you a short analysis and stops, and writes the page only after you
-approve. You then open the pull requests. This takes a while and uses your own agent's tokens. A page, with its code, is
+approve. You then open the pull requests, from your own fork of this repository: only the maintainers can push branches to it. This takes a while and uses your own agent's tokens. A page, with its code, is
 added by the paper's authors, or by a maintainer with their authorization or where there is no rights issue
 ([who may add a page](nco/workflows/paper-steps.md#who-may-add-a-page)). Anyone may list a paper that has no page.
 
