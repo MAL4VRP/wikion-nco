@@ -28,6 +28,8 @@ A to D are the paths in the [architecture map](docs/ARCHITECTURE.md#what-can-you
 | change a rule, a check or the structure | open an issue first and describe the change; the rules are in `AGENTS.md`, `core/` and `nco/`, and a rules change is reviewed on its own |
 | work on the agents or the site | read the [architecture map](docs/ARCHITECTURE.md) first |
 
+Open pull requests from your own fork of this repository: only the maintainers can push branches to it. The main checks of a pull request from a fork wait until a maintainer approves the run; the file-policy check of a paper or listed pull request runs at once.
+
 Before you open a pull request, run `bash tools/check_all.sh`, and for a paper `uv run python tools/check_paper_pr.py`.
 A paper pull request holds only that paper's page, its code folder and its model file. By opening a pull request you
 confirm that you have the right to contribute the work and agree that it is published under the repository's licences
