@@ -191,6 +191,8 @@ flowchart LR
 ### What a maintainer does
 
 - **Before each merge:** reads the pull request, its checks and the validator's report, and who may add the page.
+  A check that says "failed at startup" is a workflow that GitHub could not start (an invalid file, or a setting such as the
+  Actions policy for `pull_request_target`); it runs no job and, with no required checks on `main`, does not block the merge, so it has to be looked at.
 - **When asked:** removes a paper, review or benchmark, or moves a paper's page down.
 - **Every so often:** runs `uv run python nco/tools/list_rechecks.py`, which lists first the shared pages with no current
   check, then those with the most papers added since their last one, and starts a validator on those they pick.
