@@ -80,18 +80,19 @@ sources:
     resource: https://arxiv.org/abs/2606.10431v1
     title: "Vision-Assisted Foundation Model for Solving Multi-Task Vehicle Routing Problems (Gui et al.)"
     listed: true
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-19T19:06:18+00:00 }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-23T11:12:11+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-12T22:09:45+00:00 }
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-18T22:58:02+00:00 }
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-19T19:07:37+00:00 }
+  - { by: claude-code/claude-opus-5-5#scientific-validator, at: 2026-12-23T11:21:52+00:00 }
 ---
 
 # Decoders
 
 ## Definition
 
-A solution can be built one decision at a time: at step $t$ one candidate is chosen, for example the place to visit next or the item to take, given the choices already made, which form the partial solution. In a model that works this way, the decoder is the part that, at each step, combines the vectors returned by the [encoder](encoder.md) with the state of the partial solution and returns the vector or vectors that the [decision head](decision-head.md) reads to score the candidates. The [feasibility](feasibility.md) role says which candidates are allowed at the step. The role is identified by its place between the encoder and the decision head; the encoder may also read the state of the partial solution.
+A solution can be built one decision at a time: at step $t$ one candidate is chosen, for example the place to visit next or the item to take, given the choices already made, which form the partial solution. When several agents build their routes together, a step may instead choose one candidate for each agent; the decoder may then return one vector for each agent. In a model that works this way, the decoder is the part that, at each step, combines the vectors returned by the [encoder](encoder.md) with the state of the partial solution and returns the vector or vectors that the [decision head](decision-head.md) reads to score the candidates. The [feasibility](feasibility.md) role says which candidates are allowed at the step. The role is identified by its place between the encoder and the decision head; the encoder may also read the state of the partial solution.
 
 A model that gives the numbers for all its candidates together, rather than one choice at a time, has no part that fills this role in this sense: the [decision head](decision-head.md) reads what the encoder returns. The procedure that then builds a solution from those numbers is not part of this role.
 
@@ -116,7 +117,7 @@ A decoder may be one step of attention, alone or followed by a feed-forward laye
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`PtrNet_Vinyals_2015`](https://arxiv.org/abs/1506.03134v2), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`Transformer_Vaswani_2017`](https://arxiv.org/abs/1706.03762v7), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-23 by an AI agent.
 <!-- generated:end text-check -->
 
 <!-- generated:begin component-decoder -->

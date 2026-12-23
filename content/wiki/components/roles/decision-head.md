@@ -92,11 +92,12 @@ sources:
     resource: https://arxiv.org/abs/2606.10431v1
     title: "Vision-Assisted Foundation Model for Solving Multi-Task Vehicle Routing Problems (Gui et al.)"
     listed: true
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-19T19:08:03+00:00 }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-23T11:12:11+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T01:46:46+00:00 }
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-18T22:58:02+00:00 }
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-19T19:08:10+00:00 }
+  - { by: claude-code/claude-opus-5-5#scientific-validator, at: 2026-12-23T11:21:52+00:00 }
 ---
 
 # Decision heads
@@ -136,10 +137,12 @@ The heads that fill this role are built from different families of blocks, and a
 
 The options need not be the elements of the instance: they may be the pairs of an agent and a task, in which case the softmax runs over the allowed pairs. A head may return probabilities, from which a candidate is chosen by taking the most probable one or by drawing one at random, or a value for each candidate, from which the choice is made by taking the highest. The list is not exhaustive; the generated lists below give the blocks that the listed papers use in this role.
 
+When several agents each choose a candidate at the same step, the decoder may return one vector $q^a_t$ for each agent $a$, and the head then gives each agent its own scores $u^a_{t,i} = f(q^a_t, h_i, e^a_{t,i})$, its own allowed set $F^a_t$, assumed not empty, and its own softmax. The agents may then choose one after another: the place that an agent takes is removed from the allowed sets of the agents that choose after it at the same step, whose probabilities are computed again over what is left.
+
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`L2D_Zhang_2020`](https://arxiv.org/abs/2010.12367v1), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`PtrNet_Vinyals_2015`](https://arxiv.org/abs/1506.03134v2), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`Transformer_Vaswani_2017`](https://arxiv.org/abs/1706.03762v7), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-23 by an AI agent.
 <!-- generated:end text-check -->
 
 <!-- generated:begin component-decision-head -->

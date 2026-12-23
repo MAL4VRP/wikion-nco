@@ -35,7 +35,6 @@ problem_names:
   dsvrptw: {name: Dynamic and stochastic vehicle routing with time windows}
   hcvrp-minsum: {name: 'Heterogeneous capacitated vehicle routing, minimize total travel time'}
   pcvrp: {name: 'Prize-collecting capacitated vehicle routing, maximize profit minus travel time'}
-  team-op: {name: Team orienteering}
   pdp: {name: 'Pickup and delivery problem: each pickup before its delivery, no time windows'}
   mtsp: {name: Multiple travelling salesman problem}
   skill-vrp: {name: 'Skill vehicle routing: technicians with skill levels serve customers that need a skill level'}

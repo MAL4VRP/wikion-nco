@@ -14,6 +14,7 @@ Tours and routes over nodes: the TSP and its asymmetric variant, the vehicle rou
 | [prize-collecting.md](prize-collecting.md) |
 | [sdvrp.md](sdvrp.md) |
 | [svrp.md](svrp.md) |
+| [team-op.md](team-op.md) |
 | [tsp.md](tsp.md) |
 | [vrptw.md](vrptw.md) |
 
