@@ -691,4 +691,4 @@ structure pull request it names the maintainer who merges it.
 
 | Version | Date | Change | Approved by |
 |---|---|---|---|
-| 1.30 | 2026-12-23 | New problem `team-op` (team orienteering), page `problems/routing/team-op.md`, for the approved analysis of `TOPFormer_Fuertes_2025` | TODO: the maintainer who merges |
+| 1.30 | 2026-12-23 | New problem `team-op` (team orienteering), page `problems/routing/team-op.md`, for the approved analysis of `TOPFormer_Fuertes_2025` | hugoguh |
