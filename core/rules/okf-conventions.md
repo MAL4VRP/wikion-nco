@@ -134,6 +134,9 @@ Everything else it writes is derived bookkeeping and generated views.
 - `type: Attested Computation` is not used: this bundle publishes no computed values with a sanctioned
   query or runtime. It is a candidate shape for reproduction runs.
 - Relative Markdown links only inside the wiki.
+- **Display formulas.** A formula on one line is `$$…$$` on that line. A formula over several lines has `$$` alone on
+  its first line and `$$` alone on its last line. A closing `$$` on a line with text does not
+  close the block, and the rest of the page is shown as raw text; text after an opening `$$` is dropped without an error.
 - **Never include a hyperlink to a non-existent `.md` file.** Before adding or changing a link, verify
   the target path exists. Do not create placeholder links (or placeholder pages) for planned content.
   Mention a planned page as plain text marked `(planned)`. This applies to index pages,
