@@ -1,0 +1,14 @@
+{
+  "cases": [
+    [
+      "--n", "8", "--n-agents", "2", "--epochs", "2", "--epoch-size", "16", "--batch-size", "8", "--d-model", "32",
+      "--n-heads", "4", "--n-layers", "2", "--ff-hidden", "64", "--val-size", "8", "--eval-batch-size", "8",
+      "--print-every", "1"
+    ],
+    [
+      "--n", "8", "--n-agents", "3", "--prize-type", "dist", "--baseline", "greedy", "--epochs", "1", "--epoch-size",
+      "16", "--batch-size", "8", "--d-model", "32", "--n-heads", "4", "--n-layers", "2", "--ff-hidden", "64",
+      "--val-size", "8", "--eval-batch-size", "8", "--max-grad-norm", "0"
+    ]
+  ]
+}
