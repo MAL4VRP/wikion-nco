@@ -5,6 +5,10 @@ name: paper-pr-policy
 # another PR is merged, and GitHub does not run `pull_request` workflows on a PR with conflicts, so this runs on
 # `pull_request_target`: it checks out the BASE branch only, reads the PR's metadata and file list through the API and
 # never runs the PR's code. Titles and bodies are read inside Python from gh's JSON, never interpolated into a shell.
+#
+# GitHub blocks `pull_request_target` by default in public repositories. A repository that runs this workflow needs an
+# Actions policy that allows the event for this file (Settings, Actions, Policies); without it every run fails at
+# startup, with no job and no log (docs/ARCHITECTURE.md).
 
 on:
   pull_request_target:

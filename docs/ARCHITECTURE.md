@@ -305,6 +305,7 @@ Six GitHub Actions workflows (`.github/workflows/`): `checks.yml` runs the sourc
 checks on every pull request and every push to `main`; `regenerate-derived.yml` assembles and commits the derived files on `main` after a
 paper PR is merged; `site.yml` builds the site from the checkout, checks it and, in `MAL4VRP/wikion-nco` only, publishes it to GitHub Pages; `paper-pr-policy.yml` labels a paper PR
 and rejects files outside the paper's own, labels a `structure/` branch, and labels a `listed/` PR and refuses files outside the two listed ones; `pr-base.yml` (advisory) warns when reviewed work does not reach `main`; and `rehearsal.yml` runs the commands of `regenerate-derived` on a throwaway copy when a change touches what that workflow relies on.
+`paper-pr-policy.yml` runs on `pull_request_target`, which GitHub blocks by default in public repositories: a repository that runs it needs an Actions policy that allows that event for this workflow (Settings, Actions, Policies; restrict events, allow `pull_request_target`, target the path `.github/workflows/paper-pr-policy.yml`), or every run fails at startup.
 Tool-specific adapters are local and ignored; their setup lives in [`docs/guides/`](guides/README.md).
 
 ## State between sessions
