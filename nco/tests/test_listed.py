@@ -292,7 +292,9 @@ def test_the_wiki_checks_pass_with_a_list_on_every_page(tmp_path):
         marked = f"\n\n## Listed\n\n<!-- generated:begin {block} -->\n<!-- generated:end {block} -->\n"
         path.write_text(path.read_text(encoding="utf-8").rstrip() + marked, encoding="utf-8")
     build = [sys.executable, str(tmp_path / "tools" / "build_views.py")]
-    for command in (build, [*build, "--check"], ["bash", "tests/check_docs.sh"]):
+    # A paper pull request does not carry `log.md` and the other assembled files, so assemble them first, as
+    # `tools/check_paper_pr.py` does; once `regenerate-derived` has run on `main` this changes nothing.
+    for command in ([*build, "--assemble"], build, [*build, "--check"], ["bash", "tests/check_docs.sh"]):
         done = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True, timeout=600)
         assert done.returncode == 0, done.stdout[-4000:] + done.stderr[-2000:]
 
