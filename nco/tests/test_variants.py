@@ -233,5 +233,6 @@ def test_family_page_has_the_tables():
     if not any(bv.facet(fm, ("variants",)) for fm in bv.load_papers().values()):
         pytest.skip("no processed paper reports a variant of the family")
     text = PAGE.read_text(encoding="utf-8")
-    for block in ("variant-coverage", f"problem-{bv.VARIANT_FAMILY}", VIEW):
+    # the results are generated inside the family's `setups-` block (wiki-structure.md 4.10), not in a results view
+    for block in ("variant-coverage", f"problem-{bv.VARIANT_FAMILY}", f"setups-{bv.VARIANT_FAMILY}"):
         assert f"<!-- generated:begin {block} -->" in text
