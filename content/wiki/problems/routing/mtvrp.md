@@ -164,6 +164,12 @@ Listed from 22 papers (1 with a page, 21 without); not a survey.
 |---|---|---|---|---|---|
 <!-- generated:end problem-mtvrp -->
 
+<!-- generated:begin variant-coverage -->
+| Variant | Attributes | Papers |
+|---|---|---|
+| none yet | | |
+<!-- generated:end variant-coverage -->
+
 ## Results by setup
 
 <!-- generated:begin setups-mtvrp -->
