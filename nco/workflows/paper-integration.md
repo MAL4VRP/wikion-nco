@@ -161,6 +161,10 @@ For step 2 of `core/workflows/knowledge-integration.md`, besides the BibTeX cita
       `cvrp.md`.
     - Count the variants against the paper's tables and its official repository, and give the section or table of
       the count.
+    - If `mtvrp.md` has no `variant-coverage` block yet (the first processed paper that reports a variant of the
+      family), the analysis names it, and the structure pull request adds an empty `variant-coverage` block pair to
+      `mtvrp.md` (under "Papers"); the build fills it. Without it `nco/tests/test_variants.py` fails, and only the full
+      test suite runs that test.
   - The row records:
     - the formulation and assumptions as the paper models them: fleet model, constraints, masks,
       objective, and paper vs. code differences;
