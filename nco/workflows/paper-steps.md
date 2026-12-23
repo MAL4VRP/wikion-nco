@@ -211,6 +211,7 @@ For `scientific-validator`, besides the checks of its role:
   lists under the weights exception; the permission sentence in the pull request body under the author's permission.
   Give findings on a folder written from the paper in words and values, with no code.
 - For math escapes, open the formulas in the page's `modular-decomposition` row and in a component role page.
+- Display formulas: each one is on one line, or has `$$` alone on its first and last line (`core/rules/okf-conventions.md`).
 - Box tags: confirm that each `<!-- box: <code> -->` block describes the box it names, and that the code
   the `# wiki: <code>` markers of `content/code/<key>/` tie to that box is what the block talks about. Report mismatches under
   "box tags".
