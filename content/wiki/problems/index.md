@@ -32,7 +32,7 @@ its `problem/` tag, or after its family when several tags share it (`prize-colle
 | [hcvrp.md](routing/hcvrp.md) | Min-max heterogeneous CVRP: vehicles with different capacities and speeds, minimize the longest route | `problem/hcvrp` |
 | [mtvrp.md](routing/mtvrp.md) | Multi-task VRP: one trained model reported on several CVRP variants built from attributes (O, B, MB, L, TW, MD, A), listed per paper in `facets.variants` | `problem/mtvrp` |
 | [vrptw.md](routing/vrptw.md) | VRPTW / ACVRPTW: CVRP with a time window on every customer; single-variant results | `problem/vrptw` |
-| team-op.md (planned) | Cooperative multi-agent team orienteering | `problem/team-op` (planned, not yet in the vocabulary) |
+| [team-op.md](routing/team-op.md) | TOP: a team of agents, each with a time-bounded route from a start to an end depot, collect the largest total prize; each place visited at most once | `problem/team-op` |
 
 ## Processed papers by problem
 
@@ -51,6 +51,7 @@ its `problem/` tag, or after its family when several tags share it (`prize-colle
 | [prize-collecting.md](routing/prize-collecting.md) | none yet |
 | [sdvrp.md](routing/sdvrp.md) | none yet |
 | [svrp.md](routing/svrp.md) | none yet |
+| [team-op.md](routing/team-op.md) | none yet |
 | [tsp.md](routing/tsp.md) | none yet |
 | [vrptw.md](routing/vrptw.md) | none yet |
 | [ffsp.md](scheduling/ffsp.md) | none yet |

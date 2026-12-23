@@ -44,6 +44,7 @@ FIXED = [
     # Names of problems that the vocabulary does not hold; a test keeps every page under content/wiki/problems/ found.
     r"ffsp",
     r"optw",
+    r"team.op",
     r"fjsp",
     r"jssp",
     r"knapsack",

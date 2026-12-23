@@ -3,7 +3,7 @@
 What `core/rules/wiki-structure.md` leaves to the topic. The two files are one base, with one version. Section numbers
 are shared between them: a number missing here is in core's file. These rules are as binding as `AGENTS.md`.
 
-**Version 1.29.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
+**Version 1.30.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
 processed paper or a restructuring step, must be consistent with this base.
 
 ## 0. How to use this file
@@ -160,7 +160,7 @@ Values marked **new** are part of the base but not yet used by any paper.
 |---|---|---|---|
 | scope | `scope/` | `neuro-co`, `background` | exactly one |
 | domain | `domain/` | `routing`, `scheduling`, `graph-optimization`, `assignment` (**new**), `packing`, `mip`, `sat`, `other` | ≥ 1 for neuro-co; each of the first five is a folder of `problems/` |
-| problem | `problem/` | `tsp`, `atsp`, `cvrp`, `sdvrp`, `op`, `optw`, `pctsp`, `spctsp`, `svrp`, `hcvrp`, `mtvrp`, `vrptw`, `ffsp`, `fjsp`, `jssp`, `mvc`, `maxcut`, `scp`, `knapsack` | ≥ 1 for neuro-co; the page is named after the tag (`svrp.md`), or after the family when several tags share it (`prize-collecting.md` for `op`, `pctsp`, `spctsp`) |
+| problem | `problem/` | `tsp`, `atsp`, `cvrp`, `sdvrp`, `op`, `optw`, `pctsp`, `spctsp`, `svrp`, `hcvrp`, `mtvrp`, `vrptw`, `team-op`, `ffsp`, `fjsp`, `jssp`, `mvc`, `maxcut`, `scp`, `knapsack` | ≥ 1 for neuro-co; the page is named after the tag (`svrp.md`), or after the family when several tags share it (`prize-collecting.md` for `op`, `pctsp`, `spctsp`) |
 | variants | none | VRP variant codes, e.g. `CVRP`, `OVRP`, `VRPTW`, `ACVRPTW` | required for every variant a paper reports, with or without `problem/mtvrp`; see below |
 | geometry | `geometry/` | `euclidean`, `non-euclidean`, `real-routing` (with `non-euclidean`), `n-a` | real values required for `domain/routing` |
 | agents | `agents/` | `single`, `multi`, `n-a` | real values required for `domain/routing` |
@@ -691,3 +691,4 @@ structure pull request it names the maintainer who merges it.
 
 | Version | Date | Change | Approved by |
 |---|---|---|---|
+| 1.30 | 2026-12-23 | New problem `team-op` (team orienteering), page `problems/routing/team-op.md`, for the approved analysis of `TOPFormer_Fuertes_2025` | TODO: the maintainer who merges |
