@@ -62,6 +62,7 @@ test('links that leave the wiki go to GitHub: a file as blob, a folder as tree',
 test('math: an unknown command is a KaTeX error, a TAB and a doubled backslash are reported', () => {
   assert.ok(root.report.failures.some((f) => /TAB or a doubled backslash/.test(f)), 'broken math escapes fail the check, they are not only reported');
   assert.equal(root.report.katexErrors.length, 1);
+  assert.ok(root.report.failures.some((f) => /KaTeX could not render/.test(f)), 'a formula that KaTeX cannot render fails the check');
   assert.match(root.report.katexErrors[0][0], /math-problems/);
   assert.equal(root.report.badMath.length, 2);
   assert.ok(read(root.dist, 'papers/AM_Fixture_2019').includes('class="katex-display"'), 'display math rendered');
