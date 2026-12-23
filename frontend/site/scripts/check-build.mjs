@@ -83,6 +83,7 @@ export function checkBuild({ dist, wiki, base = '' }) {
     r.rawRelative.length && `${r.rawRelative.length} relative links not rewritten`,
     r.mdLeft.length && `${r.mdLeft.length} links still end in .md`,
     r.badMath.length && `${r.badMath.length} formulas with a TAB or a doubled backslash in their source (broken math escapes)`,
+    r.katexErrors.length && `${r.katexErrors.length} formulas that KaTeX could not render (shown as red text on the page)`,
   ].filter(Boolean);
   return r;
 }
