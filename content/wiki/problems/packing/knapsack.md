@@ -63,7 +63,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`PO
 | [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3) | Section 6.1 |
 | [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3) | Section 5.3 and Appendix D.1 |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-knapsack -->
 
 <!-- generated:begin problem-knapsack -->

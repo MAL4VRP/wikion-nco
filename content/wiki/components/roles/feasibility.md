@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
   - id: PtrNetRL_Bello_2017
     resource: https://arxiv.org/abs/1611.09940v3
     title: "Neural Combinatorial Optimization with Reinforcement Learning (Bello et al.)"
@@ -150,13 +153,14 @@ for example, in a routing problem with a depot and time windows, whether the veh
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`L2D_Zhang_2020`](https://arxiv.org/abs/2010.12367v1), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`L2D_Zhang_2020`](https://arxiv.org/abs/2010.12367v1), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin component-feasibility -->
 | Paper | Blocks | Problem | Mask rules | Paper vs. code | Source |
 |---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md) | `mask` | OPTW | Arrive and wait by closing time; enough time to visit and reach the end node by $T_{end}$; no revisits (Eqs. 2.1–2.2). Attention uses a one-step lookahead graph (Sec. 3.1.3) | Code builds the graph differently and adds self-loops (paper page, differences 11–13) | Secs. 2, 3.1.3 [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | `mask` | TOP | Visited places; places from which the end depot cannot be reached within $T$; start depot never chosen; a place taken by an agent is blocked for the agents choosing after it at the same step | Code matches; the end depot is always allowed | Eq. 18, Sec. 4.4 [^TOPFormer_Fuertes_2025] |
 <!-- generated:end component-feasibility -->
 
 <!-- generated:begin used-role-feasibility -->
@@ -179,11 +183,14 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) |
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end used-role-feasibility -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md).
+
+[^TOPFormer_Fuertes_2025]: [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).

@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T02:10:04+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:10:46+00:00 }
@@ -45,6 +48,7 @@ paper that uses them is processed.
 | Paper | Paradigm | Algorithm / target source | Baseline | Notes |
 |---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | RL | REINFORCE (Alg. 1) | Mean score of the 32 solutions of the same tourist | Also transfer learning and per-region fine-tuning of a global model (Sec. 4.6) [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | RL | REINFORCE (Eqs. 9-10) | Greedy decoding of the policy (Eq. 10); the code uses a greedy rollout of a frozen copy | Adam, lr $10^{-4}$, 100 epochs |
 <!-- generated:end training-schemes -->
 
 `tests/check_docs.sh` checks that every processed paper has a row here and on its paradigm pages, and
@@ -61,6 +65,10 @@ paradigm pages and the paper page.
 | Paper | Problems (sizes) | Origin | Optimizer | Learning rate | Batch | Epochs × instances per epoch | Source |
 |---|---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | OPTW | paper | adam | $10^{-4}$ | 32 | 500,000 × 1 (one generated tourist per step; decayed ×0.96 every 5,000 steps to 1e-5) | Training (Sec. 4.4) [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | TEAM-OP | paper | adam | $10^{-4}$ | not stated | 100 × not stated (more than a million instances generated at random in every epoch) | Sec. 5.1 [^TOPFormer_Fuertes_2025] |
+| [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | TEAM-OP | code | adam | $10^{-4}$ | 2,048 | 100 × 1,280,000 (gradient norm clipped at 1.0; rollout baseline; the default batch size of utils/options.py is 512) | args.json of the released checkpoints; utils/options.py [^TOPFormer_Fuertes_2025] |
 <!-- generated:end training-budget -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md).
+
+[^TOPFormer_Fuertes_2025]: [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md).

@@ -43,13 +43,16 @@ Pages exist for [additive-pointer](blocks/additive-pointer.md),
 | Block | Roles | Papers | Solver types |
 |---|---|---|---|
 | [`additive-pointer`](blocks/additive-pointer.md) | decision-head | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
-| [`linear-projection`](blocks/linear-projection.md) | embedding | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
+| [`context-node`](blocks/context-node.md) | decoder | [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | `construct` |
+| [`dot-product-pointer`](blocks/dot-product-pointer.md) | decision-head | [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | `construct` |
+| [`glimpse`](blocks/glimpse.md) | decoder | [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | `construct` |
+| [`linear-projection`](blocks/linear-projection.md) | embedding | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | `construct` |
 | [`lookahead-graph-mask`](blocks/lookahead-graph-mask.md) | encoder | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
 | [`lstm`](blocks/lstm.md) | decoder | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
-| `mask` | feasibility | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
+| `mask` | feasibility | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | `construct` |
 | [`recurrent-key-attention`](blocks/recurrent-key-attention.md) | encoder | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
-| [`self-attention`](blocks/self-attention.md) | encoder | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
-| [`tanh-clipping`](blocks/tanh-clipping.md) | decision-head | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | `construct` |
+| [`self-attention`](blocks/self-attention.md) | encoder | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | `construct` |
+| [`tanh-clipping`](blocks/tanh-clipping.md) | decision-head | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | `construct` |
 <!-- generated:end component-blocks -->
 
 Rows are filled when a paper is processed (`nco/workflows/paper-integration.md`). Each row summarizes the paper's

@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T02:10:04+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:10:48+00:00 }
@@ -27,6 +30,7 @@ overview for the tag vocabulary.
 | Paper | Algorithm | Baseline | Reward / cost | Optimizer & schedule | Data & budget | Notes | Source |
 |---|---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | REINFORCE (Alg. 1) | Batch-mean score; the batch holds 32 solutions of one generated tourist | Total score | Adam, $10^{-4}$ decayed ×0.96 every 5000 steps to $10^{-5}$; fine-tuning $10^{-5}$ | One tourist per step, generated on the fly; 500,000 steps (fine-tuning 50,000) | The released code adds an entropy bonus (0.01) and gradient clipping (1) | Sec. 4.4; official code [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | REINFORCE (Eqs. 9-10, Sec. 4.1) | **Greedy rollout**: $b(\alpha)$ is the cost of the greedy routes for the instance (Eq. 10). The code trains with a frozen baseline policy replaced after a paired t-test (`--baseline rollout`) | Negative total prize collected by all agents (Eq. 9) | Adam, lr $10^{-4}$; batch not stated (512 by default in the code, 2048 in the released checkpoints); two Titan Xp GPUs | More than a million random instances generated in every epoch, 100 epochs; validation and test sets of 10,000 instances | Sampling during training, greedy for inference and the baseline (Sec. 4.4) | Secs. 4.1, 4.4, 5.1 [^TOPFormer_Fuertes_2025] |
 <!-- generated:end training-rl -->
 
 ## Algorithms and baselines
@@ -47,3 +51,5 @@ The algorithm and the baseline of each processed paper are in the *Algorithm* an
 table under [Processed papers](#processed-papers).
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md).
+
+[^TOPFormer_Fuertes_2025]: [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md).

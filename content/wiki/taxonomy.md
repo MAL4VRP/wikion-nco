@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T02:10:04+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:10:49+00:00 }
@@ -29,7 +32,7 @@ Categories are non-exclusive: a paper studying several problems may carry severa
 <!-- generated:begin facet-domains -->
 | Value | Papers |
 |---|---|
-| `routing` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
+| `routing` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
 | `scheduling` | none yet |
 | `graph-optimization` | none yet |
 | `assignment` | none yet |
@@ -50,7 +53,7 @@ Categories are non-exclusive: a paper studying several problems may carry severa
 <!-- generated:begin facet-geometry -->
 | Value | Papers |
 |---|---|
-| `euclidean` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
+| `euclidean` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
 | `non-euclidean` | none yet |
 | `real-routing` | none yet |
 | `n-a` | none yet |
@@ -66,7 +69,7 @@ Categories are non-exclusive: a paper studying several problems may carry severa
 | Value | Papers |
 |---|---|
 | `single` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
-| `multi` | none yet |
+| `multi` | [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
 | `n-a` | none yet |
 <!-- generated:end facet-agents -->
 
@@ -76,6 +79,7 @@ Categories are non-exclusive: a paper studying several problems may carry severa
 | Paper | Euclidean | Non-Euclidean | Real-world routing | Single-agent | Multi-agent | Notes |
 |---|:-:|:-:|:-:|:-:|:-:|---|
 | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) | ● | | | ● | | 2-D Euclidean OPTW. The paper speaks of travel times and of distances (Secs. 2, 4.1); that travel time equals distance is read from the code. |
+| [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) | ● | | | | ● | Euclidean distances and a constant speed shared by the agents (Sec. 3); several agents with their own state, decoded by one centralized network (Secs. 4.3-4.4) |
 <!-- generated:end categories -->
 
 ## Environment
@@ -133,9 +137,11 @@ The values go in the paper page's `facets:` (`environment`, `training`); the bui
 <!-- generated:begin facet-environment -->
 | Facet | Value | Papers |
 |---|---|---|
+| `fleet` | `multi-agent` | [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
 | `fleet` | `single-tour` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
-| `reward` | `neg-prize` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
-| `dynamics` | `deterministic` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
-| `sampling` | `on-the-fly` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
+| `reward` | `neg-prize` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
+| `dynamics` | `deterministic` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
+| `sampling` | `on-the-fly` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
 | `distribution` | `other-generator` | [`RLOPTW_Gama_2021`](papers/RLOPTW_Gama_2021.md) |
+| `distribution` | `uniform-unit-square` | [`TOPFormer_Fuertes_2025`](papers/TOPFormer_Fuertes_2025.md) |
 <!-- generated:end facet-environment -->

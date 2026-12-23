@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
   - id: PtrNet_Vinyals_2015
     resource: https://arxiv.org/abs/1506.03134v2
     title: "Pointer Networks (Vinyals et al.)"
@@ -142,13 +145,14 @@ When several agents each choose a candidate at the same step, the decoder may re
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-23 by an AI agent.
+Text last checked 2026-12-23 by an AI agent. Papers added or changed since: [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).
 <!-- generated:end text-check -->
 
 <!-- generated:begin component-decision-head -->
 | Paper | Blocks | Score function | Clipping / temperature | Masking applied | Output | Source |
 |---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md) | [`additive-pointer`](../blocks/additive-pointer.md), [`tanh-clipping`](../blocks/tanh-clipping.md) | Additive: $w^\top\tanh(W_1h^e_j+W_2h^d)$ | $C\tanh(u)$ with $C=10$ | Non-admissible locations set to $-\infty$ | Softmax | Sec. 3.3, Eqs. 3.7–3.9; $C=10$ in Sec. 4.4 [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | [`dot-product-pointer`](../blocks/dot-product-pointer.md), [`tanh-clipping`](../blocks/tanh-clipping.md) | Scaled dot product of the glimpse output with the node keys (Eq. 19) | $C\tanh$ with $C = 10$ | Yes, per agent (Eq. 18) and for places taken by earlier agents at the same step (Sec. 4.4) | One softmax over places per agent | Secs. 4.3-4.4 [^TOPFormer_Fuertes_2025] |
 <!-- generated:end component-decision-head -->
 
 <!-- generated:begin used-role-decision-head -->
@@ -173,11 +177,14 @@ Text last checked 2026-12-23 by an AI agent.
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) |
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end used-role-decision-head -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md).
+
+[^TOPFormer_Fuertes_2025]: [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).

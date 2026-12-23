@@ -51,7 +51,7 @@ its `problem/` tag, or after its family when several tags share it (`prize-colle
 | [prize-collecting.md](routing/prize-collecting.md) | none yet |
 | [sdvrp.md](routing/sdvrp.md) | none yet |
 | [svrp.md](routing/svrp.md) | none yet |
-| [team-op.md](routing/team-op.md) | none yet |
+| [team-op.md](routing/team-op.md) | [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) |
 | [tsp.md](routing/tsp.md) | none yet |
 | [vrptw.md](routing/vrptw.md) | none yet |
 | [ffsp.md](scheduling/ffsp.md) | none yet |

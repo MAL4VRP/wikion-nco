@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
   - id: PtrNet_Vinyals_2015
     resource: https://arxiv.org/abs/1506.03134v2
     title: "Pointer Networks (Vinyals et al.)"
@@ -132,13 +135,14 @@ A block of this role is described by what it reads and what it computes. The kin
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-18 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`L2D_Zhang_2020`](https://arxiv.org/abs/2010.12367v1), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`PtrNet_Vinyals_2015`](https://arxiv.org/abs/1506.03134v2), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`Transformer_Vaswani_2017`](https://arxiv.org/abs/1706.03762v7), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-18 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`L2D_Zhang_2020`](https://arxiv.org/abs/2010.12367v1), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`PtrNet_Vinyals_2015`](https://arxiv.org/abs/1506.03134v2), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md), [`Transformer_Vaswani_2017`](https://arxiv.org/abs/1706.03762v7), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin component-embedding -->
 | Paper | Blocks | Features embedded | Map | Special nodes | Order information | Source |
 |---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md) | [`linear-projection`](../blocks/linear-projection.md) | 7 static per location (coordinates, duration, opening, closing, score, $T_{end}$) and 8 dynamic time features | Separate linear maps with tanh, concatenated to $d=128$ | Start and end nodes are rows like any other | None (set input) | Secs. 2, 3.1, 4.3, 4.4 [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | [`linear-projection`](../blocks/linear-projection.md) | Coordinates and prize of each place; coordinates of the start and end depots | Affine maps (Eq. 11) | Start and end depot have their own projections (Eq. 11); the code shares one | None | Sec. 4.2 [^TOPFormer_Fuertes_2025] |
 <!-- generated:end component-embedding -->
 
 <!-- generated:begin used-role-embedding -->
@@ -163,11 +167,14 @@ Text last checked 2026-12-18 by an AI agent. Papers added or changed since: [`AM
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) |
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end used-role-embedding -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md).
+
+[^TOPFormer_Fuertes_2025]: [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).

@@ -93,7 +93,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`Ma
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) | Section 3.1 |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) | Section 3, Section 5.1 and Appendix B.1 |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-atsp -->
 
 <!-- generated:begin problem-atsp -->

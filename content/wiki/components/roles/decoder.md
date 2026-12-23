@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
   - id: PtrNet_Vinyals_2015
     resource: https://arxiv.org/abs/1506.03134v2
     title: "Pointer Networks (Vinyals et al.)"
@@ -117,19 +120,21 @@ A decoder may be one step of attention, alone or followed by a feed-forward laye
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-23 by an AI agent.
+Text last checked 2026-12-23 by an AI agent. Papers added or changed since: [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).
 <!-- generated:end text-check -->
 
 <!-- generated:begin component-decoder -->
 | Paper | Blocks | State carried between steps | Step input / context | Glimpse | Light or heavy | Cached across steps | Source |
 |---|---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md) | [`lstm`](../blocks/lstm.md) | LSTM hidden and cell state (128) | Set-encoder representation of the current location, of this step (Sec. 3.2); the released code and the reimplementation use the previous step's | None | Light decoder; the encoder is re-run at every step | Previous step set encoding (as keys) | Secs. 3.1.2, 3.2, 3.3, 4.4 [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | [`context-node`](../blocks/context-node.md), [`glimpse`](../blocks/glimpse.md) | None besides the partial routes | Per agent: projected mean node embedding plus an agent embedding of the last node and the remaining time (Eqs. 15-17) | One masked multi-head attention over the node embeddings, one query per agent | Light | Keys and values of the node embeddings (computed once) | Sec. 4.3 [^TOPFormer_Fuertes_2025] |
 <!-- generated:end component-decoder -->
 
 <!-- generated:begin columns-role-decoder -->
 | Paper | `layers_per_step` | `reencodes` | `distance_at_decoding` | `candidate_subset` |
 |---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md) | 0 | yes | no | no |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | 1 | no | no | no |
 
 - `layers_per_step` (provisional): How many attention layers, stacked one after another, does the query pass through at each step before the layer that gives the scores? Parallel decoders count once.
 - `reencodes` (provisional): Are node embeddings computed again, by running the encoder or part of it, after construction starts? Updating the context or query is no.
@@ -156,11 +161,14 @@ Text last checked 2026-12-23 by an AI agent.
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) |
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end used-role-decoder -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md).
+
+[^TOPFormer_Fuertes_2025]: [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).

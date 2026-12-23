@@ -69,7 +69,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM
 | [`VRPRL_Nazari_2018`](https://arxiv.org/abs/1802.04240v2) | Section 4 and Appendix C.2 |
 | [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3) | Section 5.1 and Appendix C |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-sdvrp -->
 
 <!-- generated:begin problem-sdvrp -->

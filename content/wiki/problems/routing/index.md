@@ -24,4 +24,5 @@ Tours and routes over nodes: the TSP and its asymmetric variant, the vehicle rou
 | Paper | Problems studied | Solver type |
 |---|---|---|
 | [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md) | [optw](optw.md) | [L2C](../../methods/solver-types/learned-solvers/constructive.md) |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | [team-op](team-op.md) | [L2C](../../methods/solver-types/learned-solvers/constructive.md) |
 <!-- generated:end domain-routing -->

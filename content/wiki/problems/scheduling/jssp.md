@@ -72,7 +72,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`L2
 |---|---|
 | [`L2D_Zhang_2020`](https://arxiv.org/abs/2010.12367v1) | Section 3 and Section 4.1 |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-jssp -->
 
 <!-- generated:begin problem-jssp -->

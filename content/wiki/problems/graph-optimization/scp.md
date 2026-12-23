@@ -69,7 +69,7 @@ Text last checked 2026-12-19 by an AI agent.
 |---|---|
 | [`S2VDQN_Dai_2017`](https://arxiv.org/abs/1704.01665v4) | Appendix B |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-scp -->
 
 <!-- generated:begin problem-scp -->

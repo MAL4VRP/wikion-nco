@@ -3,7 +3,7 @@ type: paper
 title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
 description: "A centralized encoder-decoder Transformer, trained with REINFORCE and a greedy baseline, that builds the routes of all agents of the Team Orienteering Problem at the same steps."
 section: papers
-tags: []
+tags: [paper, team-orienteering, multi-agent, centralized-decoder, transformer, attention-model, scope/neuro-co, domain/routing, problem/team-op, geometry/euclidean, agents/multi, method/construct, learner/task-model, gen/autoregressive, comp/standalone, out/node-or-edge-choice, general/single-problem, train/rl, rl/reinforce, baseline/greedy-rollout, infer/greedy, fleet/multi-agent, reward/neg-prize, dynamics/deterministic, sampling/on-the-fly, distribution/uniform-unit-square]
 sources:
   - id: TOPFormer_Fuertes_2025
     resource: https://arxiv.org/abs/2311.18662v4

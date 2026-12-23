@@ -98,7 +98,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`RA
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) | Section 3.1, Section 6.2 and Appendix B.3 |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) | Section 3, Appendix A and Section 5.3 |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-vrptw -->
 
 <!-- generated:begin problem-vrptw -->

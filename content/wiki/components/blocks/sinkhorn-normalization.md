@@ -74,5 +74,5 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`RA
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end used-block-sinkhorn-normalization -->

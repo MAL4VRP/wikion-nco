@@ -114,7 +114,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM
 | [`HeavyDecoder_Luo_2023`](https://arxiv.org/abs/2310.07985v2) | Appendix C.1 |
 | [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3) | Section 2.1 |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-tsp -->
 
 <!-- generated:begin problem-tsp -->

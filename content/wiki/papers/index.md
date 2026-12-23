@@ -23,4 +23,5 @@ from those pages.
 | Key | Paper | Problem(s) | Verified against | Code confronted | Repo | Processed by (date) | Analysis tokens |
 |---|---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](RLOPTW_Gama_2021.md) | Gama and Fernandes, *A RL Approach to the OPTW*, arXiv 2011.03647v2, 2021 (journal: C&OR 133:105357) | OPTW (tourist trip design) | arXiv 2011.03647v2 PDF | `mustelideos/optw_rl` @ `a21f701` | [mustelideos/optw_rl](https://github.com/mustelideos/optw_rl) (linked by the paper) | Claude Sonnet 5.5 (`claude-sonnet-5-5`), Claude Code (2026-12-10) | not recorded |
+| [`TOPFormer_Fuertes_2025`](TOPFormer_Fuertes_2025.md) | Fuertes, del-Blanco, Jaureguizar and García, *TOP-Former: A Multi-Agent Transformer Approach for the TOP*, arXiv 2311.18662v4, 2025 (journal: IEEE T-ITS 26(9):13799-13810) | TOP (team orienteering) | arXiv 2311.18662v4 PDF | `danifuertes/top-former` @ `8522847` | [danifuertes/top-former](https://github.com/danifuertes/top-former) (by the first author) | Claude Opus 5.5 (`claude-opus-5-5`), Claude Code (2026-12-23) | not recorded |
 <!-- generated:end registry -->

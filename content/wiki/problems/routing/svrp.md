@@ -86,7 +86,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`RR
 | [`VRPRL_Nazari_2018`](https://arxiv.org/abs/1802.04240v2) | Appendix C.6 |
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) | Section 6.3 and Appendix E |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-svrp -->
 
 <!-- generated:begin problem-svrp -->

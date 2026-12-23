@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T02:08:18+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:08:47+00:00 }
@@ -27,7 +30,7 @@ problems and reused or adapted (`domain-foundation-model`), or a general-purpose
 <!-- generated:begin axis-learner -->
 | Value | Papers |
 |---|---|
-| `task-model` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) |
+| `task-model` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) |
 | `domain-foundation-model` | none yet |
 | `llm` | none yet |
 <!-- generated:end axis-learner -->
@@ -39,7 +42,7 @@ Whether a solution is produced one decision at a time (`autoregressive`) or in o
 <!-- generated:begin axis-generation -->
 | Value | Papers |
 |---|---|
-| `autoregressive` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) |
+| `autoregressive` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) |
 | `non-autoregressive` | none yet |
 <!-- generated:end axis-generation -->
 
@@ -54,7 +57,7 @@ the composition axis, so it can be combined with any leaf of the primary axis.
 <!-- generated:begin axis-composition -->
 | Value | Papers |
 |---|---|
-| `standalone` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) |
+| `standalone` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) |
 | `divide-and-conquer` | none yet |
 | `two-stage` | none yet |
 | `construct-then-improve` | none yet |
@@ -68,7 +71,7 @@ What the learned part outputs, i.e. which rule of a classical algorithm it repla
 <!-- generated:begin axis-learned-output -->
 | Value | Papers |
 |---|---|
-| `node-or-edge-choice` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) |
+| `node-or-edge-choice` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) |
 | `edge-scores` | none yet |
 | `move` | none yet |
 | `destroy-or-repair` | none yet |
@@ -88,7 +91,7 @@ foundation model across CO problems (`foundation`).
 <!-- generated:begin axis-generality -->
 | Value | Papers |
 |---|---|
-| `single-problem` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) |
+| `single-problem` | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md), [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) |
 | `multi-problem` | none yet |
 | `foundation` | none yet |
 <!-- generated:end axis-generality -->

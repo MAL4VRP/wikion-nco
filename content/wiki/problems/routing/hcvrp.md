@@ -77,7 +77,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MA
 |---|---|
 | [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1) | Section 5.1 and Appendix C.3 |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end described-problem-hcvrp -->
 
 <!-- generated:begin problem-hcvrp -->

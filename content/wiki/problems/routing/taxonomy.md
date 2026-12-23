@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T02:10:04+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:10:50+00:00 }
@@ -55,6 +58,7 @@ Values describe the models and instances as recorded on each paper page.
 | Paper | Problems | Network | Vehicles | Objective | Information | Data |
 |---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md) | OPTW | undirected | one tour | total score (max) | static | benchmark regions with generated tourists [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | TOP | undirected | fixed team of $m$ agents | total prize (max) | static | uniform random instances; VDRPMDPC package-delivery instances (test only) |
 <!-- generated:end routing-taxonomy -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md).

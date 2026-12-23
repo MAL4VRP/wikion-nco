@@ -8,6 +8,9 @@ sources:
   - id: RLOPTW_Gama_2021
     resource: ../papers/RLOPTW_Gama_2021.md
     title: "A Reinforcement Learning Approach to the Orienteering Problem with Time Windows (Gama and Fernandes, 2021)"
+  - id: TOPFormer_Fuertes_2025
+    resource: ../papers/TOPFormer_Fuertes_2025.md
+    title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T02:08:18+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:08:47+00:00 }
@@ -72,6 +75,7 @@ traces to the paper page's `## Training environment & reward` section.
 | Paper | Train | Fleet model | Episode (start → end) | State transition | Cost / reward | Instances |
 |---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | RL (REINFORCE, batch-mean baseline) | Single tour | start node → end node | time advances by travel, wait and visit; admissible set and attention graph recomputed | Total score of the visited locations (maximized) | Tourists generated on the fly for one benchmark region [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | RL (REINFORCE) | Fixed team of $m$ agents, all routes built together (multi-agent, stated) | All agents start at the start depot; ends when every agent has reached the end depot | At each step every agent appends one place or the end depot; positions, remaining times and the visited set are updated | Total prize collected (the loss is its negative, Eq. 9) | Uniform random places and depot in the unit square, generated anew each epoch |
 <!-- generated:end training-environments -->
 
 ### Instance distributions and sizes
@@ -84,6 +88,7 @@ capacity per size.
 | Paper | Problems | Distribution | Sampling | Train sizes | Test sizes | Capacity | Source |
 |---|---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | OPTW | `other-generator` | `on-the-fly` | 48–288 | 48–288 (benchmark regions of 48 to 288 locations, one model per region; new start, times and scores per tourist) | — | Secs. 4.1, 4.2 [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | TEAM-OP | `uniform-unit-square` | `on-the-fly` | not stated | 20 / 35 / 40 / 50 / 60 / 75 / 100 (one depot; m in {2, 3, 4, 5} agents; time limit T in {1.5, 2, 2.5}, T = 2 in the comparisons; validation and test sets of 10,000 instances; VDRPMDPC instances (20, 40, 60, 100 nodes) for testing only) | — | Sec. 5.1; Fig. 8; Tables 1-5 [^TOPFormer_Fuertes_2025] |
 <!-- generated:end environment-sizes -->
 
 ## Problem domains
@@ -113,6 +118,9 @@ section and equation references.
 | Paper | Family | M1 Problem | M2 Input | M3.1 Embeddings | M3.2 Encoder | M3.3 Decoder | M3.4 Pointer | M4 Output (replaces) | M5 Feasibility | M6 Learning | M7 Inference | M8 Composition |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md) | Construct | OPTW | Node: 7 static, 8 dynamic time features | Linear + tanh, 128 | Transformer with recurrent keys and lookahead graph mask, re-run each step | LSTM | Additive, $C\tanh$ with $C=10$ | Next location, appending | Time-window and end-time mask | RL: REINFORCE, batch-mean baseline | Greedy, sampling, beam search, active search | None [^RLOPTW_Gama_2021] |
+| [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md) | L2C | TOP with m agents, a shared start and end depot and a time limit; one episode builds all routes, one place per agent per step | Coordinates and prize of each place; coordinates of the two depots; the time limit enters through the remaining time of each agent | Linear projections of the places (coordinates and prize) and of the depots (coordinates) | N = 3 multi-head attention blocks with batch normalization, run once | Per-agent query: projected mean of the node embeddings plus an agent embedding (last node, remaining time); masked multi-head attention over the node embeddings | Masked single-head attention, logits $C\tanh(\cdot)$ with $C = 10$, one softmax per agent | Next place (or end depot) for every agent at every step (replaces the heuristic or the solver) | Mask of visited places and of places from which the end depot cannot be reached in time; agents choose in turn and block the place taken | REINFORCE with a greedy-decoding baseline; Adam, lr $10^{-4}$, 100 epochs | Greedy decoding, one construction | Standalone |
 <!-- generated:end modular-decomposition -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../papers/RLOPTW_Gama_2021.md).
+
+[^TOPFormer_Fuertes_2025]: [`TOPFormer_Fuertes_2025`](../papers/TOPFormer_Fuertes_2025.md).

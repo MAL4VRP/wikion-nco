@@ -56,5 +56,5 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`LR
 | [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
 
-Listed from 22 papers (1 with a page, 21 without); not a survey.
+Listed from 23 papers (2 with a page, 21 without); not a survey.
 <!-- generated:end used-block-rms-norm -->
