@@ -28,8 +28,10 @@ and visits the set of places $S(\pi^a) = \{\pi^a_1, \dots, \pi^a_{k_a}\}$. A sol
 place is in two routes and every route ends in time, $L(\pi^a) \le T$ for every $a$. The task is to maximize the total prize
 collected by the team:
 
-$$\max_{\pi^1, \dots, \pi^m} \; \sum_{a=1}^{m} \sum_{i \in S(\pi^a)} \rho_i
-\quad \text{subject to} \quad S(\pi^a) \cap S(\pi^b) = \emptyset \ (a \ne b), \qquad L(\pi^a) \le T \ (a = 1, \dots, m).$$
+$$
+\max_{\pi^1, \dots, \pi^m} \; \sum_{a=1}^{m} \sum_{i \in S(\pi^a)} \rho_i
+\quad \text{subject to} \quad S(\pi^a) \cap S(\pi^b) = \emptyset \ (a \ne b), \qquad L(\pi^a) \le T \ (a = 1, \dots, m).
+$$
 
 Visiting a place is optional, and a place visited by one agent is visited by no other. The route with $k_a = 0$ goes straight
 from the start depot to the end depot; it ends in time exactly when $t_{0,n+1} \le T$. In the Euclidean form every route takes at least
