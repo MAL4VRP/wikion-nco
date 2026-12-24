@@ -62,6 +62,15 @@ export function queueBar(D, base) {
   return `<div class="stack">${bars}</div><p class="msg">Papers processed, survey papers reviewed, benchmarks processed, papers listed with no page, and candidates still queued. <a href="${base}/views/#Pipeline">Browse the queue →</a></p>`;
 }
 
+// The coverage sentence under the graph, counted from the data so that it cannot go stale when a page is added.
+export function coverageNote(D) {
+  const P = D.papers, libs = (D.benchmarks || []).length, code = P.filter((p) => p.cov.code_files.length).length;
+  const parts = [];
+  if (P.length) parts.push(`${P.length === 1 ? 'one model has' : `${P.length} models have`} a full page${code === P.length ? ' and code' : code === 0 ? ', none with code' : `, ${code} of them with code`}`);
+  if (libs) parts.push(`${libs === 1 ? 'one library or benchmark has' : `${libs} libraries or benchmarks have`} a full page`);
+  return `Coverage is early: ${parts.length ? `${parts.join(', ')}, and other` : 'other'} papers and libraries are listed with a link and tags.`;
+}
+
 export function mountHome(D, tips, base, { document, location, history }) {
   const P = D.papers;
   const g = document.getElementById('g'), stats = document.getElementById('stats'), queue = document.getElementById('queue');
@@ -69,6 +78,8 @@ export function mountHome(D, tips, base, { document, location, history }) {
 
 stats.innerHTML=homeStats(D,base).map(([n,t,l])=>`<a class="stat" href="${l}" style="color:inherit;text-decoration:none"><div class="n">${n}</div><div class="t">${t}</div></a>`).join('');
 queue.innerHTML=queueBar(D,base);
+const note = document.getElementById('coverage-note');
+if (note) note.textContent = coverageNote(D);
 // the domain chips above the graph; the choice is kept in the URL (?domain=routing) so it can be shared
 const countIn = (ps) => { const c = {}; ps.forEach((p) => list(p.facets.domains).forEach((d) => (c[d] = (c[d] || 0) + 1))); return c; };
 const known = countIn([...P, ...(D.listed || [])]);      // a domain only listed papers have can still be chosen

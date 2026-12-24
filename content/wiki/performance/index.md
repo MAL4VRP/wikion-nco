@@ -11,7 +11,7 @@ differs.
 | [ranking.md](ranking.md) | Ranking of the processed models per problem and setup, and a global summary |
 | [benchmarks](../benchmarks/index.md) | Benchmark papers: datasets, libraries and measured comparisons with no model of their own |
 | [libraries](../benchmarks/libraries.md) | Software libraries that processed papers and benchmarks build on |
-| [optw](../problems/routing/optw.md#results-by-setup) | Orienteering with time windows: the only problem page with a processed paper so far |
+| [problems](../problems/index.md) | Each problem page has its own "Results by setup", with the rows of the papers that report on it |
 
 **Rules.** Every number traces to the paper page named in its row, and from there to a table or section of the
 paper; numbers read off plots are not transcribed. A gap marked "computed" is derived here from an objective and a

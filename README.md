@@ -28,9 +28,8 @@ Wikion · NCO reads papers on neural combinatorial optimization and takes each m
 This [modular decomposition](content/wiki/methods/modular-decomposition.md) is the wiki's own synthesis and its main view. Around it are pages on the problems, the components and the training and inference methods, with a PyTorch reimplementation next to each processed model that has one, and the [ideas](content/wiki/ideas/index.md) the papers state and the agents propose.
 
 The pages are written by AI agents from the primary papers, and no page is marked as reviewed by a person yet
-([what to trust](#what-to-trust-and-how-far)). Coverage is early: one model,
-[OPTW](content/wiki/papers/RLOPTW_Gama_2021.md), has a full page and code so far, one library,
-[MAEnvs4VRP](content/wiki/benchmarks/MAEnvs4VRP_Gama_2026.md), has a full page, and other papers and libraries are listed with a link and tags; the comparison fills up as pages are added.
+([what to trust](#what-to-trust-and-how-far)). Coverage is early: the
+[home page](https://mal4vrp.github.io/wikion-nco/) counts the models and libraries that have a full page, other papers and libraries are listed with a link and tags, and the comparison fills up as pages are added.
 
 <details>
 <summary><strong>The eight modules, and how a paper page links them to the network and the code</strong></summary>
@@ -116,7 +115,7 @@ Which agent does what is in the [agent roles](core/agents/README.md) and the
   smoke-tested or reproduced. A reproduced result states its weights, test set
   and decoding. Those reproduced so far use the authors' released weights, so they check the inference code. Training a model from scratch to reproduce the paper's results has not been done.
 - **Coverage is partial**, and deepest on routing problems.
-- **Maintainers' own papers** get the same agent check as any other, and the page says when an author submitted it. Both full pages so far are of work that maintainers wrote or co-wrote.
+- **Maintainers' own papers** get the same agent check as any other, and the page says when an author submitted it. The first full pages, [OPTW](content/wiki/papers/RLOPTW_Gama_2021.md) and [MAEnvs4VRP](content/wiki/benchmarks/MAEnvs4VRP_Gama_2026.md), are of work that maintainers wrote or co-wrote.
 
 </details>
 

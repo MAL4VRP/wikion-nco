@@ -7,7 +7,7 @@ description: "A reference wiki on neural combinatorial optimization: approaches 
 # Wikion · NCO
 
 A reference wiki on neural combinatorial optimization, written and checked by AI agents from the primary papers.
-Coverage is early and deepest on routing: one model has a full page and code, and one library has a full page.
+Coverage is early and deepest on routing. The site's home page counts the full pages and the reimplementations, and other papers and libraries are only listed.
 Approaches are compared module by module in the [modular decomposition](methods/modular-decomposition.md).
 
 ## Sections
