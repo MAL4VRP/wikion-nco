@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 import { checkBuild } from '../scripts/check-build.mjs';
-import { graphExtras, graphSelection, homeStats } from '../src/views/home.js';
+import { coverageNote, graphExtras, graphSelection, homeStats } from '../src/views/home.js';
 import { data as SAMPLE, linkData as SAMPLE_LINKS, tips as SAMPLE_TIPS, writeSample } from './fixture/sample-data.mjs';
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -830,4 +830,14 @@ test('the real wiki builds with no broken link, and its data views and a paper p
     assert.deepEqual(errors, [], `${route}: errors in the page`);
     assert.doesNotMatch(value, /\bundefined\b|\bNaN\b|\[object/, `${route}: junk in the text`);
   }
+});
+
+test('the coverage sentence on the home page is counted from the data, not typed in', () => {
+  const paper = (files) => ({ cov: { code_files: files } });
+  const note = (papers, benchmarks) => coverageNote({ papers, benchmarks });
+  assert.match(note([paper(['a.py'])], [{}]), /^Coverage is early: one model has a full page and code, one library or benchmark has a full page, and other papers and libraries are listed/);
+  assert.match(note([paper(['a.py']), paper(['b.py'])], [{}]), /2 models have a full page and code, one library or benchmark/);
+  assert.match(note([paper(['a.py']), paper([])], []), /2 models have a full page, 1 of them with code, and other papers/);
+  assert.match(note([paper([])], []), /^Coverage is early: one model has a full page, none with code, and other papers/);
+  assert.equal(note([], []), 'Coverage is early: other papers and libraries are listed with a link and tags.');
 });
