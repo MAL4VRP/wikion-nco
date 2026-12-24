@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use Wikion · NCO, please cite it as below, and cite the papers whose methods you use."
 title: "Wikion · NCO"
-version: "0.2.0"
-date-released: 2026-12-22
+version: "0.3.0"
+date-released: 2026-12-23
 type: dataset
 authors:
   - given-names: "Ricardo"
