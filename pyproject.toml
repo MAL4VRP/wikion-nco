@@ -1,6 +1,6 @@
 [project]
 name = "wikion"
-version = "0.2.0"
+version = "0.3.0"
 description = "Wikion: a Neuro-CO knowledge wiki with self-contained PyTorch reimplementations of the processed papers."
 readme = "README.md"
 requires-python = ">=3.11"
