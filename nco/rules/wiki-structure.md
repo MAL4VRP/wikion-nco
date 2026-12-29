@@ -3,7 +3,7 @@
 What `core/rules/wiki-structure.md` leaves to the topic. The two files are one base, with one version. Section numbers
 are shared between them: a number missing here is in core's file. These rules are as binding as `AGENTS.md`.
 
-**Version 1.31.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
+**Version 1.32.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
 processed paper or a restructuring step, must be consistent with this base.
 
 ## 0. How to use this file
@@ -694,3 +694,4 @@ who merged it and when, and the author does not need to know who that will be.
 |---|---|---|---|
 | 1.30 | 2026-12-23 | New problem `team-op` (team orienteering), page `problems/routing/team-op.md`, for the approved analysis of `TOPFormer_Fuertes_2025` | hugoguh |
 | 1.31 | 2026-12-23 | Section 7: `Approved by` of a contributor's structure pull request reads `merge record` | hugoguh |
+| 1.32 | 2026-12-29 | 4.3b: an `analysis_usage` entry has no key other than those it names, and `tools/build_views.py` refuses one (an unquoted comma in `source` had split an entry into extra keys) | hugoguh |

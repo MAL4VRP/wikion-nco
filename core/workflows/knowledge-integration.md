@@ -49,6 +49,9 @@ analysis_usage:
 ```
 
 - `stage` is one of `analysis`, `integration`, `code` (the topic's own stage), `validation`, `re-verification`.
+- **Quote a `source` that holds a comma** (`source: "not recorded (the whole processing, i.e. analysis)"`): in a
+  `{...}` entry an unquoted comma ends the value, and the rest of the text becomes keys with no value. The build
+  refuses any key other than those of the example (`wiki-structure.md` 4.3b).
 - **Numbers come only from the tool:** a sub-agent's usage report (e.g. the total tokens the orchestrator receives
   when a sub-agent finishes), the session's cost or usage command, or the provider's usage log. Name it in `source`.
 - **Never estimate or invent a number.** When the tool does not report usage, write the entry without numbers and

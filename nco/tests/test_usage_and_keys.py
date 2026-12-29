@@ -9,6 +9,7 @@ import importlib.util
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "wikion.yaml").is_file())
 _spec = importlib.util.spec_from_file_location("build_views", ROOT / "nco" / "tools" / "build_views.py")
@@ -36,6 +37,7 @@ def test_an_entry_that_exists_is_still_checked():
         ([{**ENTRY, "total_tokens": True}], "must be an integer"),
         ([{**ENTRY, "input_tokens": -5}], "not negative"),
         ([{**ENTRY, "stage": ["x"]}], "is not one of"),
+        ([{**ENTRY, "note": "x"}], "keys that 4.3b does not name"),
         ({}, "is a list"),
         ("", "is a list"),
         (0, "is a list"),
@@ -44,6 +46,17 @@ def test_an_entry_that_exists_is_still_checked():
     ]:
         with pytest.raises(SystemExit, match=message):
             bv.check_usage(PAGE, {"analysis_usage": bad})
+
+
+def test_a_comma_in_an_unquoted_source_is_refused_and_a_quoted_one_passes():
+    """In a `{...}` entry a comma ends the value: the rest of the text becomes keys with no value."""
+    text = "not recorded before 2026-11-15 (the whole processing, i.e. analysis, integration and code)"
+    unquoted = yaml.safe_load("[{by: a/b, stage: analysis, source: " + text + "}]")
+    with pytest.raises(SystemExit, match="keys that 4.3b does not name"):
+        bv.check_usage(PAGE, {"analysis_usage": unquoted})
+    quoted = yaml.safe_load('[{by: a/b, stage: analysis, source: "' + text + '"}]')
+    assert quoted[0]["source"] == text
+    bv.check_usage(PAGE, {"analysis_usage": quoted})
 
 
 def test_numbers_are_summed_and_a_pass_without_numbers_is_said():
