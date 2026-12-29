@@ -269,7 +269,10 @@ def problem_files(wiki: Path) -> list[Path]:
 @pytest.mark.slow
 @pytest.mark.skipif(shutil.which("perl") is None or shutil.which("uv") is None, reason="needs perl and uv")
 def test_the_wiki_checks_pass_with_a_list_on_every_page(tmp_path):
-    """A list on each kind of page must not break a check that counts a page's rows."""
+    """A list on each kind of page must not break a check that counts a page's rows.
+
+    The real list stays, with one more entry: a page may cite a listed paper in code style, and a list that held only
+    the test entry would make that citation name no paper."""
     for name in ("wikion.yaml", "AGENTS.md", "content", "core", "nco", "tools", "tests"):
         source = ROOT / name
         if source.is_dir():
@@ -280,7 +283,9 @@ def test_the_wiki_checks_pass_with_a_list_on_every_page(tmp_path):
     wiki = tmp_path / "content" / "wiki"
     problem = problem_files(wiki)[0]
     facets = {**ENTRY["facets"], "domains": [problem.parent.name], "problems": [problem.stem]}
-    write(tmp_path / "content" / "meta" / "listed.yaml", entry(facets=facets, described_in={problem.stem: "§3"}))
+    listed = tmp_path / "content" / "meta" / "listed.yaml"
+    real = yaml.safe_load(listed.read_text(encoding="utf-8")) or []
+    write(listed, *real, entry(facets=facets, described_in={problem.stem: "§3"}))
     (wiki / "papers-to-add.md").write_text(
         '---\ntype: concept\ntitle: "Papers to add"\ndescription: "Listed papers."\nsection: methods\ntags: []\n'
         "generated: { by: someone/unknown, at: 2026-12-11T10:00:00+00:00 }\n---\n\n# Papers to add\n",
