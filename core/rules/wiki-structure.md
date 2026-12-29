@@ -63,7 +63,8 @@ The current type `index` is not used: `index.md` files have no frontmatter excep
 Optional. A pass may add one entry: `by`, `at`, `stage` (analysis, integration, `code` (the topic's own stage), validation, re-verification), optional
 integer `input_tokens`, `output_tokens`, `total_tokens`, and `source` (where the numbers come from, `not reported` or `not shared`).
 Nothing requires the list or any entry: a contributor may keep the numbers, or the passes, private, and a page with no entry
-passes. Who processed and checked a paper is in `generated`, `verified` and `changelog`. `tools/build_views.py` validates the
+passes. An entry has no other key: in a `{...}` entry a comma ends a value and starts a key, so the `source` text is
+quoted when it holds a comma, and the build refuses a key that this section does not name. Who processed and checked a paper is in `generated`, `verified` and `changelog`. `tools/build_views.py` validates the
 entries that exist and sums their numbers in the registry and `content/meta/papers.json` ("not recorded" when there is none).
 
 ## 4.6 Per-paper bookkeeping (`changelog:`, `ideas_*`)

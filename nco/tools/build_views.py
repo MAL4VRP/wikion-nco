@@ -599,6 +599,7 @@ USAGE_STAGES = {
     "re-verification",
     "port to the migrated structure and integration check",
 }
+USAGE_KEYS = {"by", "at", "stage", "input_tokens", "output_tokens", "total_tokens", "source"}
 
 
 def check_usage(path: Path, fm: dict) -> None:
@@ -613,6 +614,12 @@ def check_usage(path: Path, fm: dict) -> None:
     for e in entries:
         if not isinstance(e, dict):
             raise SystemExit(f"{where}: an analysis_usage entry is a mapping")
+        unknown = sorted(str(key) for key in e if key not in USAGE_KEYS)
+        if unknown:
+            raise SystemExit(
+                f"{where}: an analysis_usage entry has keys that 4.3b does not name: {unknown}. A comma inside an "
+                "unquoted value of a `{...}` entry ends the value and starts a key: quote the `source` text."
+            )
         for field in ("by", "stage", "source"):
             if not e.get(field):
                 raise SystemExit(f"{where}: an analysis_usage entry lacks `{field}`")
