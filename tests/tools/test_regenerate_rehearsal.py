@@ -58,8 +58,13 @@ def merge(tmp_path: Path, name: str, note: str) -> None:
     """A merge that leaves the derived files behind, as a paper's does: a new history entry on a paper page."""
     clone = checkout(tmp_path, name)
     page = clone / PAGE
-    entry = f"changelog:\n- at: '2026-11-24'\n  by: rehearsal\n  summary: {note}\n"
-    page.write_text(page.read_text(encoding="utf-8").replace("changelog:\n", entry, 1), encoding="utf-8")
+    text = page.read_text(encoding="utf-8")
+    # The entries of a page are not all indented alike (`- at:` at the margin, or `  - {at: ...}` two spaces in): the
+    # new one takes the indentation of the first, and is written as a flow mapping, which suits either.
+    first = text.split("\nchangelog:\n", 1)[1].split("\n", 1)[0]
+    indent = " " * (len(first) - len(first.lstrip()))
+    entry = f"changelog:\n{indent}- {{at: '2026-11-24', by: rehearsal, summary: {note}}}\n"
+    page.write_text(text.replace("changelog:\n", entry, 1), encoding="utf-8")
     ok(f"git commit -q -am '{note}' && git push -q", clone)
 
 
