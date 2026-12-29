@@ -116,6 +116,16 @@ def listed_keys(clone):
     return [e["key"] for e in yaml.safe_load((clone / "content/meta/listed.yaml").read_text(encoding="utf-8"))]
 
 
+def listed_only_key(clone):
+    """A listed entry whose paper has no page and that no page cites: the first entry of the list may get a page, or
+    be cited in code style, one day (the tool then stops on the lines that still hold the key)."""
+    texts = [path.read_text(encoding="utf-8") for path in (clone / "content/wiki/papers").glob("*.md")]
+    for key in listed_keys(clone):
+        if not (clone / f"content/wiki/papers/{key}.md").is_file() and not any(key in text for text in texts):
+            return key
+    pytest.skip("every listed paper has a page or is cited by one")
+
+
 def test_it_moves_a_page_down(clone):
     key = "RLOPTW_Gama_2021"
     if not (clone / f"content/wiki/papers/{key}.md").is_file():
@@ -128,7 +138,7 @@ def test_it_moves_a_page_down(clone):
 
 
 def test_it_removes_a_listed_entry(clone):
-    key = listed_keys(clone)[0]
+    key = listed_only_key(clone)
     done = run(clone, key, branch=f"move/{key}")
     assert done.returncode == 0, done.stdout + done.stderr
     assert key not in listed_keys(clone)
@@ -167,7 +177,7 @@ def test_it_refuses_before_any_change(clone, arg, said):
 
 
 def test_it_refuses_a_changed_tree_and_a_listed_paper_to_keep(clone):
-    key = listed_keys(clone)[0]
+    key = listed_only_key(clone)
     done = run(clone, key, "--keep-listed", branch=f"move/{key}")
     assert done.returncode == 1 and "already only a listed entry" in done.stderr
     with (clone / "README.md").open("a") as readme:
