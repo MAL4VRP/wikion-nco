@@ -87,7 +87,10 @@ def known_abbreviations() -> set[str]:
 
 def applies(meta: dict) -> bool:
     """Whether the page was written, or its content changed, from the rule on. An unreadable date counts as new."""
-    at = (meta.get("generated") or {}).get("at")
+    generated = meta.get("generated") or {}
+    if not isinstance(generated, dict):
+        raise ValueError("`generated` is not a mapping")
+    at = generated.get("at")
     try:
         at = at if isinstance(at, datetime) else datetime.fromisoformat(str(at))
     except ValueError:
@@ -108,9 +111,12 @@ def main(argv: list[str] | None = None) -> int:
         for page in args.pages or sorted((args.wiki / "papers").glob("*.md")):
             if page.name == "index.md":
                 continue
-            meta, body = split_page(page.read_text(encoding="utf-8"))
-            if not args.pages and not applies(meta):
-                continue
+            try:
+                meta, body = split_page(page.read_text(encoding="utf-8"))
+                if not args.pages and not applies(meta):
+                    continue
+            except (ValueError, yaml.YAMLError) as error:
+                raise ValueError(f"{page.name}: {error}") from error
             checked += 1
             faults = summary_faults(body)
             failed += bool(faults)

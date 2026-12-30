@@ -100,6 +100,13 @@ def test_a_page_that_cannot_be_read_is_an_error(tmp_path):
     assert run(tmp_path, tmp_path / "missing.md") == 2
 
 
+def test_a_page_whose_generated_is_not_a_mapping_is_an_error(tmp_path, capsys):
+    page = write(tmp_path, GOOD)
+    page.write_text(f"---\ntitle: T\ngenerated: text\n---\n\n{GOOD}", encoding="utf-8")
+    assert run(tmp_path) == 2
+    assert capsys.readouterr().err == "cannot check: Model_Author_2020.md: `generated` is not a mapping\n"
+
+
 def test_the_known_abbreviations_are_in_order_and_the_rule_names_the_limit():
     lines = (ROOT / "nco" / "known_abbreviations.yaml").read_text(encoding="utf-8").splitlines()
     keys = [line.split(":")[0] for line in lines if line and not line.startswith("#")]
