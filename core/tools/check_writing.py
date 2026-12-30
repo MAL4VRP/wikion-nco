@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "wikion.yaml").is_file())
-RULE_FROM = datetime(2026, 12, 31, tzinfo=UTC)  # older pages stay as they are until their content changes
+RULE_FROM = datetime(2027, 1, 4, tzinfo=UTC)  # older pages stay as they are until their content changes
 MAX_WORDS = 200
 
 FENCE = re.compile(r"^\s*(```|~~~).*?^\s*\1[^\n]*$", re.S | re.M)

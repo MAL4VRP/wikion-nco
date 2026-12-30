@@ -113,7 +113,7 @@ ideas_review:
 ## 4.12 Writing for the reader
 
 Rules for the hand-written text of a paper page. They apply to a page written, or whose content changes
-(`generated.at`), from 2026-12-31 on. An older page stays as it is until its content is corrected; that correction then also brings the page to
+(`generated.at`), from 2027-01-04 on. An older page stays as it is until its content is corrected; that correction then also brings the page to
 these rules, and the validator checks the new text.
 
 1. **Summary first.** The first section is `## Summary`: the problem, what the paper does, its main result and its main

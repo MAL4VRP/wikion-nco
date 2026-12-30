@@ -12,7 +12,7 @@ _spec = importlib.util.spec_from_file_location("check_writing", ROOT / "core" / 
 cw = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cw)
 
-NEW, OLD = "2027-01-02T10:00:00+00:00", "2026-12-30T23:00:00+00:00"
+NEW, OLD = "2027-01-04T00:00:00+00:00", "2027-01-03T23:59:59+00:00"
 GOOD = "## Summary\n\nThe paper trains one policy from many starts.\n\n## Citation\n\nText.\n"
 
 
