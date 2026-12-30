@@ -30,11 +30,13 @@ Pages exist for [additive-pointer](blocks/additive-pointer.md),
 [lookahead-graph-mask](blocks/lookahead-graph-mask.md),
 [lstm](blocks/lstm.md),
 [mixed-score-attention](blocks/mixed-score-attention.md),
+[mixture-of-depths](blocks/mixture-of-depths.md),
 [mixture-of-experts](blocks/mixture-of-experts.md),
 [recurrent-key-attention](blocks/recurrent-key-attention.md),
 [rms-norm](blocks/rms-norm.md),
 [self-attention](blocks/self-attention.md),
 [sinkhorn-normalization](blocks/sinkhorn-normalization.md),
+[soft-clustering](blocks/soft-clustering.md),
 [svd-initialization](blocks/svd-initialization.md),
 [swiglu](blocks/swiglu.md) and
 [tanh-clipping](blocks/tanh-clipping.md); other blocks have no page until one is written; `mask` and `action-set` have none by rule (section 4.5).
