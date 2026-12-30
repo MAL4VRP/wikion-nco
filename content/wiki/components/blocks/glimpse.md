@@ -48,6 +48,10 @@ sources:
     resource: https://arxiv.org/abs/2406.15007v4
     title: "RouteFinder: Towards Foundation Models for Vehicle Routing Problems (Berto et al.)"
     listed: true
+  - id: SHIELD_Goh_2025
+    resource: https://arxiv.org/abs/2506.08424v2
+    title: "SHIELD: Multi-task Multi-distribution Vehicle Routing Solver with Sparsity and Hierarchy (Goh et al.)"
+    listed: true
   - id: VaFM_Gui_2026
     resource: https://arxiv.org/abs/2606.10431v1
     title: "Vision-Assisted Foundation Model for Solving Multi-Task Vehicle Routing Problems (Gui et al.)"
@@ -103,7 +107,7 @@ decoder, for example one that describes the state of the partial solution, while
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin used-block-glimpse -->
@@ -119,8 +123,9 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM
 | [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1) |
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) |
 | [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end used-block-glimpse -->

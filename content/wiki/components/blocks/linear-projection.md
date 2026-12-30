@@ -150,5 +150,5 @@ Text last checked 2026-12-18 by an AI agent. Papers added or changed since: [`AM
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end used-block-linear-projection -->

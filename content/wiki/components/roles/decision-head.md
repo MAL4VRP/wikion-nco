@@ -83,6 +83,10 @@ sources:
     resource: https://arxiv.org/abs/2406.15007v4
     title: "RouteFinder: Towards Foundation Models for Vehicle Routing Problems (Berto et al.)"
     listed: true
+  - id: SHIELD_Goh_2025
+    resource: https://arxiv.org/abs/2506.08424v2
+    title: "SHIELD: Multi-task Multi-distribution Vehicle Routing Solver with Sparsity and Hierarchy (Goh et al.)"
+    listed: true
   - id: EdgeAware_Liang_2026
     resource: https://arxiv.org/abs/2606.02136v1
     title: "Edge-aware Decoding for Neural Asymmetric Routing (Liang, Chen and Zhang)"
@@ -145,7 +149,7 @@ When several agents each choose a candidate at the same step, the decoder may re
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-23 by an AI agent. Papers added or changed since: [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).
+Text last checked 2026-12-23 by an AI agent. Papers added or changed since: [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md).
 <!-- generated:end text-check -->
 
 <!-- generated:begin component-decision-head -->
@@ -177,12 +181,13 @@ Text last checked 2026-12-23 by an AI agent. Papers added or changed since: [`TO
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) |
 | [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) |
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end used-role-decision-head -->
 
 [^RLOPTW_Gama_2021]: [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md).

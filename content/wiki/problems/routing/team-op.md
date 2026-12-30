@@ -76,7 +76,7 @@ Text last checked 2026-12-23 by an AI agent. Papers added or changed since: [`TO
 |---|---|
 | [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) | its page |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end described-problem-team-op -->
 
 <!-- generated:begin problem-team-op -->

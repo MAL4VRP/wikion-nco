@@ -13,6 +13,10 @@ sources:
     resource: https://arxiv.org/abs/2406.15007v4
     title: "RouteFinder: Towards Foundation Models for Vehicle Routing Problems (Berto et al.)"
     listed: true
+  - id: SHIELD_Goh_2025
+    resource: https://arxiv.org/abs/2506.08424v2
+    title: "SHIELD: Multi-task Multi-distribution Vehicle Routing Solver with Sparsity and Hierarchy (Goh et al.)"
+    listed: true
   - id: VaFM_Gui_2026
     resource: https://arxiv.org/abs/2606.10431v1
     title: "Vision-Assisted Foundation Model for Solving Multi-Task Vehicle Routing Problems (Gui et al.)"
@@ -61,7 +65,7 @@ where $G_2(X) \in \mathbb{R}^{I \times m}$ holds the weights of a second gate, o
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin used-block-mixture-of-experts -->
@@ -69,7 +73,8 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MV
 |---|
 | [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end used-block-mixture-of-experts -->

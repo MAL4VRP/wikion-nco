@@ -55,6 +55,10 @@ sources:
     resource: https://arxiv.org/abs/2406.15007v4
     title: "RouteFinder: Towards Foundation Models for Vehicle Routing Problems (Berto et al.)"
     listed: true
+  - id: SHIELD_Goh_2025
+    resource: https://arxiv.org/abs/2506.08424v2
+    title: "SHIELD: Multi-task Multi-distribution Vehicle Routing Solver with Sparsity and Hierarchy (Goh et al.)"
+    listed: true
   - id: EdgeAware_Liang_2026
     resource: https://arxiv.org/abs/2606.02136v1
     title: "Edge-aware Decoding for Neural Asymmetric Routing (Liang, Chen and Zhang)"
@@ -128,7 +132,7 @@ In a model that builds a solution one element at a time and runs its encoder aga
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-18 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md), [`Transformer_Vaswani_2017`](https://arxiv.org/abs/1706.03762v7), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-18 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RLOPTW_Gama_2021`](../../papers/RLOPTW_Gama_2021.md), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md), [`Transformer_Vaswani_2017`](https://arxiv.org/abs/1706.03762v7), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin used-block-self-attention -->
@@ -146,10 +150,11 @@ Text last checked 2026-12-18 by an AI agent. Papers added or changed since: [`AM
 | [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1) |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
+| [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) |
 | [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md) |
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end used-block-self-attention -->

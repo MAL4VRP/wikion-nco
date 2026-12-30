@@ -45,6 +45,10 @@ sources:
     resource: https://arxiv.org/abs/2406.15007v4
     title: "RouteFinder: Towards Foundation Models for Vehicle Routing Problems (Berto et al.)"
     listed: true
+  - id: SHIELD_Goh_2025
+    resource: https://arxiv.org/abs/2506.08424v2
+    title: "SHIELD: Multi-task Multi-distribution Vehicle Routing Solver with Sparsity and Hierarchy (Goh et al.)"
+    listed: true
   - id: EdgeAware_Liang_2026
     resource: https://arxiv.org/abs/2606.02136v1
     title: "Edge-aware Decoding for Neural Asymmetric Routing (Liang, Chen and Zhang)"
@@ -125,7 +129,7 @@ size and no number of instances.
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin described-problem-cvrp -->
@@ -141,11 +145,12 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) | Section 3.1, Section 6.2 and Appendix B.3 |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) | Section 2.1 and Section 4.1 |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) | Section 3.1 and Appendix A |
+| [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) | Section 2 and Appendix P |
 | [`EdgeAware_Liang_2026`](https://arxiv.org/abs/2606.02136v1) | Section 3.5 and Appendix B |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) | Section 3, Section 5.1, Appendix A and Appendix B.1 |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) | Section III-A |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end described-problem-cvrp -->
 
 <!-- generated:begin problem-cvrp -->

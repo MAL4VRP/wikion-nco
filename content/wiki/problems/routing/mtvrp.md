@@ -25,6 +25,10 @@ sources:
     resource: https://arxiv.org/abs/2406.15007v4
     title: "RouteFinder: Towards Foundation Models for Vehicle Routing Problems (Berto et al.)"
     listed: true
+  - id: SHIELD_Goh_2025
+    resource: https://arxiv.org/abs/2506.08424v2
+    title: "SHIELD: Multi-task Multi-distribution Vehicle Routing Solver with Sparsity and Hierarchy (Goh et al.)"
+    listed: true
   - id: RADAR_Yi_2026
     resource: https://arxiv.org/abs/2603.03388v2
     title: "RADAR: Learning to Route with Asymmetry-aware Distance Representations (Yi et al.)"
@@ -142,7 +146,7 @@ The list gives kinds of instances; it is not exhaustive.
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin described-problem-mtvrp -->
@@ -153,10 +157,11 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`LR
 | [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1) | Section 3.1 and Appendix B |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) | Section 4.2 and Table 5 |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) | Section 3.1, Section 4.1 and Appendix A |
+| [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) | Section 2, Section 3.1 and Appendix B |
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) | Section 3, Section 5.2, Appendix A, Appendix B.2 and Appendix C.2 |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) | Section III-A and Section V-A1 |
 
-Listed from 23 papers (2 with a page, 21 without); not a survey.
+Listed from 24 papers (2 with a page, 22 without); not a survey.
 <!-- generated:end described-problem-mtvrp -->
 
 <!-- generated:begin problem-mtvrp -->
