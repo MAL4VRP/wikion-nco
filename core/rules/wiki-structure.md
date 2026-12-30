@@ -48,7 +48,7 @@ table and the one of the topic's structure together:
 
 | `type` | Where | Written by | Required content |
 |---|---|---|---|
-| `paper` | `papers/<key>.md` | hand | Facets (section 4 of the topic's structure); BibTeX; screening; summary; `## Code repository`; `## Paper vs. implementation consistency`; L0–L2 levels; and what the topic's structure adds |
+| `paper` | `papers/<key>.md` | hand | Facets (section 4 of the topic's structure); BibTeX; screening; `## Summary` as the first section (4.12); `## Code repository`; `## Paper vs. implementation consistency`; L0–L2 levels; and what the topic's structure adds |
 | `review` | `reviews/<key>.md` | hand | Citation; its taxonomy as stated; stated gaps; disagreements with processed pages |
 | `benchmark` | the folder that the topic's folder roles name, with an `index.md` registry | hand | Citation; its contributions as `contrib/` tags (`dataset`, `library`, `results`, at least one); what it provides; its findings as reported; cautions; disagreements with processed pages |
 | `concept` | `methods/`, `training-inference/`, guides | hand | One concept; sources |
@@ -109,6 +109,45 @@ ideas_review:
     note naming the row, the statuses and the paper or papers. Before a paper pull request is merged, the notes of its
     `tools/check_paper_pr.py --merge` check (section 4 of `core/workflows/pull-request-review.md`) are read, and the human
     who merges confirms that each is meant.
+
+## 4.12 Writing for the reader
+
+Rules for the hand-written text of a paper page. They apply to a page written, or whose content changes
+(`generated.at`), from 2027-01-04 on. An older page stays as it is until its content is corrected; that correction then also brings the page to
+these rules, and the validator checks the new text.
+
+1. **Summary first.** The first section is `## Summary`: the problem, what the paper does, its main result and its main
+   limit, in a few sentences and at most 200 words. It says nothing that the rest of the page does not trace to a source.
+2. **Spell out.** An abbreviation is written out where the page's text first uses it, `Long Form (LF)`, and a technical
+   term is explained in a few words or linked to its page. The topic's known abbreviations need neither.
+3. **One name for one thing.** A concept keeps one name in the text, the tables and the rows. Where the paper uses
+   another name, the page gives it once, next to the wiki's.
+4. **One place for one subject.** A subject is explained in one section, and the others point to it. The summary, and the
+   rows that the comparative tables need, may repeat it in short.
+5. **Say what a table shows.** A sentence before a table says what its cells are and, for results, what they are compared
+   with. It draws no conclusion that the paper does not state.
+
+`core/tools/check_writing.py`, which `tests/check_docs.sh` runs, fails a page without a summary in that place and length,
+and notes abbreviations that are never spelled out. A note fails nothing: it may be the name of a method. The rest is
+read by the writer, and by the validator, who reports it as a suggestion apart from the claims: a fault of writing
+alone never makes the verdict `CHANGES REQUIRED`.
+
+**Where the rules come from.** They are adapted from B. Mensh and K. Kording, "Ten simple rules for structuring papers",
+*PLOS Computational Biology* 13(9): e1005619, 2017, <https://doi.org/10.1371/journal.pcbi.1005619> (CC BY). That article
+is about writing one's own paper; a wiki page describes the work of others and is searched for facts, so only part of it
+is used:
+
+| Here | There | Change |
+|---|---|---|
+| 1 | Rules 1 and 5: one central contribution; a complete story in the abstract | a summary of the page, with no case for the work's importance |
+| 2 | Rule 2: define technical terms, avoid abbreviations | abbreviations are allowed once spelled out |
+| 3 | Rule 4: do not use a different word for the same concept | extended to tables and rows |
+| 4 | Rule 4: cover each subject in only one place | the summary and the rows may repeat it |
+| 5 | Rule 7: a figure's title gives the conclusion, its legend how it was made | the sentence describes the table and does not conclude |
+
+Left out on purpose: the context-content-conclusion order inside each paragraph (Rule 3), which serves a patient reader
+and would ask the writer for conclusions with no source, and the rules on why the work matters and on its future
+(Rules 6 and 8), since a page stays neutral. Rules 9 and 10 are about the author's process.
 
 ## 5. Extension rules
 

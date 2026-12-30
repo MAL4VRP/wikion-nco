@@ -3,7 +3,7 @@
 What `core/rules/wiki-structure.md` leaves to the topic. The two files are one base, with one version. Section numbers
 are shared between them: a number missing here is in core's file. These rules are as binding as `AGENTS.md`.
 
-**Version 1.33.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
+**Version 1.34.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
 processed paper or a restructuring step, must be consistent with this base.
 
 ## 0. How to use this file
@@ -700,3 +700,4 @@ who merged it and when, and the author does not need to know who that will be.
 | 1.31 | 2026-12-23 | Section 7: `Approved by` of a contributor's structure pull request reads `merge record` | hugoguh |
 | 1.32 | 2026-12-29 | 4.3b: an `analysis_usage` entry has no key other than those it names, and `tools/build_views.py` refuses one (an unquoted comma in `source` had split an entry into extra keys) | hugoguh |
 | 1.33 | 2026-12-30 | 4.3, 4.5: `not-stated` for an RL baseline or a component role that a paper does not state; it stands alone, is no block and has no page, and `nco/tools/build_views.py` refuses it mixed with other values or as a baseline without RL | hugoguh |
+| 1.34 | 2026-12-30 | Core 4.12: how a paper page is written for its reader (summary first, abbreviations spelled out, one name, one place, what a table shows), adapted from Mensh and Kording (2017); `core/tools/check_writing.py` checks the summary and notes abbreviations, on pages from 2027-01-04 on | ricgama |

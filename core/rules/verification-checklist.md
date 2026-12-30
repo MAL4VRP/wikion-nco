@@ -50,6 +50,11 @@ of the relevant output. Never report a check as passing without having run it.
       reported result) is either confirmed against the paper's PDF or explicitly marked
       `TODO: verify against source`. Nothing is stated as fact from memory alone.
 
+- [ ] **Writing for the reader** (`core/rules/wiki-structure.md`, 4.12). Only the first point can block a paper, since a check
+      fails it; the others are read once and what is left is reported as a suggestion. The page opens with `## Summary`; each note of
+      `core/tools/check_writing.py` was read, and the abbreviation spelled out unless it is a name; each concept has one name, each
+      subject one place, and each table a sentence that says what it shows.
+
 - [ ] **Math escapes.** Frontmatter math is single-quoted with single backslashes (`'$C\tanh$'`): no `\t`-style
       escapes, doubled backslashes or double-quoted math (refused by `tools/build_views.py`; page text checked by
       `tests/check_docs.sh`).

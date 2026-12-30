@@ -22,6 +22,8 @@ Before starting, read `AGENTS.md`, `docs/ARCHITECTURE.md`, `core/rules/wiki-stru
   put math in double quotes, where YAML turns `\t`, `\b`, `\f`, `\r`, `\n` into control characters.
   `tools/check_paper_pr.py` refuses the damage and says where; fix what it reports.
 - Keep every claim traceable to the PDF (L1) or the code (L2); mark anything else `TODO: verify against source`.
+- Write for a reader who does not know the paper: `core/rules/wiki-structure.md`, 4.12 (summary first, abbreviations spelled out,
+  one name for one thing, one place for one subject, what each table shows).
 - Do what the topic's integration step asks.
 - Record the paper's own stated open questions and the log entry in the page's bookkeeping fields (`ideas_from_papers`,
   `changelog`); do not read other papers' ideas or re-review the agent-suggested ideas; never edit `content/wiki/ideas/*`, `content/wiki/log.md` or `content/meta/backlog.md` in a paper PR: they are

@@ -298,6 +298,7 @@ GitHub Actions workflows listed under "Checks", on pull requests and on pushes t
 | `uv run python nco/tools/validate_code.py` | the static code rules |
 | `uv run python nco/tools/export_listed.py` | drafts `content/meta/listed.yaml` from the paper pages, with `TODO` where a page cannot supply the value (`--check FILE` lists what is left) |
 | `uv run python nco/tools/check_shared_pages.py [PAGE ...]` | checks the problem, role and block pages of 4.10 (`nco/rules/wiki-structure.md`) that a program can check: headings, generated blocks, digits, `et al.`, arXiv numbers, `generated.at`; with no page, those written from rule 1.28 on |
+| `uv run python core/tools/check_writing.py [PAGE ...]` | checks that a paper page opens with a short summary and notes abbreviations it never spells out (4.12 of `core/rules/wiki-structure.md`); part of `tests/check_docs.sh`; with no page, those written from the rule on |
 | `uv run python nco/tools/list_rechecks.py` | run by a maintainer: lists the shared pages due for a new check of their text (4.10); it reports, and fails nothing |
 | `uv run ruff check` | lint of `content/code/`, `core/`, `nco/`, `tests/`, `tools/` |
 | `uv run pytest` | the tests of `nco/tests/` (each code file's smoke test and a short training run per folder, the generator and the code tools) and the root tests (`tests/tools/`, `tests/test_boundary.py`, `tests/test_topic_names.py`); `-m "not slow"` skips the training |

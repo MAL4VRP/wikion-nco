@@ -277,6 +277,22 @@ escapes=$(cd "$DOCS" && perl -ne '
 [ -z "$escapes" ] && pass "no damaged math escapes (TAB, control character, doubled backslash) in wiki pages" || { bad "damaged math escapes; in frontmatter write math as a single-quoted YAML string with single backslashes ('\$C\\tanh\$'), then rerun tools/build_views.py:"; echo "$escapes" | sed 's/^/        /'; }
 }
 
+check_writing() {
+group "Writing"
+# 31. A paper page opens with a short `## Summary` (core/rules/wiki-structure.md 4.12; core/tools/check_writing.py). Its
+#     notes on abbreviations are printed and fail nothing.
+if ! command -v uv >/dev/null 2>&1; then
+  bad "writing: uv is required for this check but is not installed"
+else
+  if writing=$(cd "$ROOT" && uv run --quiet --no-project --with pyyaml python core/tools/check_writing.py 2>&1); then
+    pass "paper pages open with a short summary: $(echo "$writing" | tail -n 1)"
+  else
+    bad "writing of paper pages (core/rules/wiki-structure.md 4.12):"
+  fi
+  echo "$writing" | grep -v 'checked, [0-9]* failed' | sed 's/^/        /'
+fi
+}
+
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
   [ -n "${1:-}" ] && [ -f "$1/wikion.yaml" ] && [ -d "$1/content/wiki" ] || { echo "usage: $0 <root of a Wikion repository>" >&2; exit 2; }
   core_setup "$(cd "$1" && pwd)"
@@ -291,6 +307,7 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
   run check_links
   run check_tables
   run check_math
+  run check_writing
   summary
   exit $fail
 fi
