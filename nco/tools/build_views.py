@@ -642,6 +642,18 @@ def check_components(path: Path, fm: dict) -> None:
     missing = [r for r in COMPONENT_ROLES if r not in comp]
     if needed and missing:
         raise SystemExit(f"{where}: facets.components lacks roles {missing} (write `n-a` for an absent role)")
+    check_not_stated(where, fm)
+
+
+def check_not_stated(where: str, fm: dict) -> None:
+    """`not-stated` (nco/rules/wiki-structure.md 4.3, 4.5) stands alone in the list of a baseline or a role."""
+    lists = [(f"components.{role}", facet(fm, ("components", role))) for role in COMPONENT_ROLES]
+    lists.append(("training.baseline", facet(fm, ("training", "baseline"))))
+    for name, values in lists:
+        if NOT_STATED in values and len(values) > 1:
+            raise SystemExit(f"{where}: facets.{name} mixes `{NOT_STATED}` with other values; it stands alone")
+    if NOT_STATED in facet(fm, ("training", "baseline")) and "rl" not in facet(fm, ("training", "paradigm")):
+        raise SystemExit(f"{where}: facets.training.baseline is `{NOT_STATED}` only for a paper that trains with RL")
 
 
 # What a paper contributes besides its method (nco/rules/wiki-structure.md 4). A paper page always counts as a method,
@@ -1395,7 +1407,7 @@ def component_blocks(papers: dict, page: Path):
     for key, fm in papers.items():
         for role in COMPONENT_ROLES:
             for b in facet(fm, ("components", role)):
-                if b == "n-a":
+                if b in ("n-a", NOT_STATED):
                     continue
                 e = found.setdefault(b, {"roles": [], "papers": [], "types": []})
                 for lst, v in ((e["roles"], role), (e["papers"], key)):
@@ -1523,7 +1535,7 @@ LISTED_FACETS = (
 )
 # kind of a `used-<kind>-<value>` block -> where the value is in the facets (`block` and `role` look at components)
 USED_FACETS = {"solver": ("solver", "role"), "train": ("training", "paradigm"), "infer": ("inference",)}
-NO_BLOCK_PAGE = ("n-a", "mask", "action-set")  # nco/rules/wiki-structure.md 4.5
+NO_BLOCK_PAGE = ("n-a", NOT_STATED, "mask", "action-set")  # nco/rules/wiki-structure.md 4.5
 LISTED_BLOCK = re.compile(
     r"described-problem-[a-z0-9-]+|used-(?:block|role|solver|train|infer)-[a-z0-9-]+|papers-to-add"
 )
@@ -1664,7 +1676,7 @@ def listed_view(name: str, papers: dict, listed: dict, page: Path) -> tuple[str,
 
     def blocks(key: str) -> list[str]:
         roles = (facet(every[key], ("components", role)) for role in COMPONENT_ROLES)
-        return list(dict.fromkeys(b for values in roles for b in values if b != "n-a"))
+        return list(dict.fromkeys(b for values in roles for b in values if b not in ("n-a", NOT_STATED)))
 
     if name == "papers-to-add":
         users = Counter(b for key in every for b in blocks(key))  # 4.5: a page from the second user on

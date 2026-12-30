@@ -22,6 +22,11 @@ def test_blocks_once_each_without_n_a():
     assert lr.blocks_of(ENTRY) == ["linear-projection", "shared-block", "rare-block", "dot-product-pointer", "mask"]
 
 
+def test_not_stated_is_no_block():
+    entry = {**ENTRY, "facets": {**ENTRY["facets"], "components": {**COMPONENTS, "embedding": ["not-stated"]}}}
+    assert lr.blocks_of(entry) == ["shared-block", "rare-block", "dot-product-pointer", "mask"]
+
+
 def test_a_block_with_two_users_and_no_page_is_missing_and_one_with_a_page_is_not(tmp_path):
     (tmp_path / "linear-projection.md").write_text("# page\n")
     other = {"facets": {"components": {"encoder": ["shared-block"], "embedding": ["linear-projection"]}}}

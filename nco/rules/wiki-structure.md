@@ -3,7 +3,7 @@
 What `core/rules/wiki-structure.md` leaves to the topic. The two files are one base, with one version. Section numbers
 are shared between them: a number missing here is in core's file. These rules are as binding as `AGENTS.md`.
 
-**Version 1.32.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
+**Version 1.33.** The reference layout and vocabularies of `content/wiki/`. Every future change to the wiki, whether a
 processed paper or a restructuring step, must be consistent with this base.
 
 ## 0. How to use this file
@@ -226,7 +226,7 @@ All under `facets.solver`; `tools/build_views.py` rejects a neuro-CO paper that 
 |---|---|---|
 | training paradigm | `train/` | `supervised`, `rl`, `self-improvement` (`unsupervised` when first used) |
 | RL algorithm | `rl/` | `reinforce`, `a3c`, `dqn` |
-| RL baseline | `baseline/` | `none`, `exponential`, `critic`, `greedy-rollout`, `shared` |
+| RL baseline | `baseline/` | `none`, `exponential`, `critic`, `greedy-rollout`, `shared`, `not-stated` |
 | SL targets | `sl/` | `exact-solver`, `heuristic-solver`, `reference-data` |
 | self-improvement | `si/` | `sampling`, `search` |
 | inference | `infer/` | `greedy`, `sampling`, `beam-search`, `active-search`, `augmentation`, `ensemble`, `multi-start`, `constrained` |
@@ -239,6 +239,10 @@ All under `facets.solver`; `tools/build_views.py` rejects a neuro-CO paper that 
 
 The definitions of 4.3 live on `training-inference/training-schemes.md`, `training-inference/decoding-strategies.md`
 and `taxonomy.md` (environment, geometry, agents, domain); those pages are the place to add a value.
+
+`not-stated` is the baseline value of a paper that trains with RL and does not say which baseline it uses. It stands alone in its
+list, and the page says what the paper does write (a baseline function, with no definition); for a listed entry, its check confirms it. A baseline a cited paper settles is
+written as that value, with its source.
 
 A value of 4.3 or 4.5 means that the paper uses it in its main results tables. What only an appendix or a side experiment uses
 gets no value; the page text may name it. No value is marked as main or secondary.
@@ -255,7 +259,7 @@ components:                       # role -> building blocks that fill it, in thi
 ```
 
 - **Roles are fixed:** `embedding`, `encoder`, `decoder`, `decision-head`, `feasibility` (modules M3.1–M3.4 and M5;
-  `decision-head` generalizes the pointer to value heads, heatmaps, operator selectors…). `n-a` when a role is absent (a restriction that only the decoding algorithm applies is `infer/constrained`, not a `feasibility` block).
+  `decision-head` generalizes the pointer to value heads, heatmaps, operator selectors…). `n-a` when a role is absent, and `not-stated` when the model has the role and the paper does not describe it (it stands alone in its list, and the check of the entry or page confirms that the paper states nothing about it). (A restriction that only the decoding algorithm applies is `infer/constrained`, not a `feasibility` block).
 - **Blocks are an open, kebab-case vocabulary,** listed on `components/index.md`. A block gets its own page in
   `components/blocks/` when two or more papers, processed or listed, use it, or when it is the stated novelty of a
   paper; otherwise it is only a facet value and a row on its role page. `mask` and `action-set` have no page: each names
@@ -695,3 +699,4 @@ who merged it and when, and the author does not need to know who that will be.
 | 1.30 | 2026-12-23 | New problem `team-op` (team orienteering), page `problems/routing/team-op.md`, for the approved analysis of `TOPFormer_Fuertes_2025` | hugoguh |
 | 1.31 | 2026-12-23 | Section 7: `Approved by` of a contributor's structure pull request reads `merge record` | hugoguh |
 | 1.32 | 2026-12-29 | 4.3b: an `analysis_usage` entry has no key other than those it names, and `tools/build_views.py` refuses one (an unquoted comma in `source` had split an entry into extra keys) | hugoguh |
+| 1.33 | 2026-12-30 | 4.3, 4.5: `not-stated` for an RL baseline or a component role that a paper does not state; it stands alone, is no block and has no page, and `nco/tools/build_views.py` refuses it mixed with other values or as a baseline without RL | hugoguh |

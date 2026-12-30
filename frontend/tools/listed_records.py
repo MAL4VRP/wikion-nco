@@ -13,9 +13,9 @@ from nco.tools import build_views as wiki
 
 
 def blocks_of(facets_holder):
-    """The building blocks a paper or entry uses, once each, `n-a` left out."""
+    """The building blocks a paper or entry uses, once each, `n-a` and `not-stated` left out."""
     values = (wiki.facet(facets_holder, ("components", role)) for role in wiki.COMPONENT_ROLES)
-    return list(dict.fromkeys(b for vs in values for b in vs if b != "n-a"))
+    return list(dict.fromkeys(b for vs in values for b in vs if b not in ("n-a", wiki.NOT_STATED)))
 
 
 def block_users(papers, listed):
