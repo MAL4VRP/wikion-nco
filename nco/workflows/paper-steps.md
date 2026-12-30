@@ -220,6 +220,8 @@ For `scientific-validator`, besides the checks of its role:
   `columns_verified += { by: <producer>/<model-id>#scientific-validator, at: <time>, cells: <the printed map> }`, with every
   filled cell in it, next to the page's `verified` entry. When only some cells changed since the newest counting entry,
   check those and carry the others over. Never propose it for cells you filled.
+- `not-stated` (an RL baseline or a component role): search the paper for what it says and report where you looked. Confirm it
+  only if the paper states nothing; if it states the value, give that value.
 - Every column of the paper's roles and blocks has a cell, or the analysis says why one is left out; each source holds
   what the cell says. `described_in` names a section for every problem, and the listed entry made from the page is right.
 - Results rows: re-read each `reported` number, gap and `reference` against the paper's table. The build
