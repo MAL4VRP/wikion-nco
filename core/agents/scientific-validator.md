@@ -27,6 +27,9 @@ the topic's folder roles and the topic's validation checks, and follow section 2
   checked against sources. The pull request body carries both.
 - A listed entry: check it as the topic's listed workflow says, and report the `checked` value in place of a
   `verified` entry.
+- Read the page once as someone who does not know the paper, against 4.12 of `core/rules/wiki-structure.md`, and list what you
+  find under "writing", with the replacement text. These are suggestions and do not change the verdict; a summary that
+  says something wrong is a mismatch like any other.
 - You write no repository file. When the page is confirmed, put the exact proposed entries in your report:
   `verified += { by: <producer>/<model-id>#scientific-validator, at: <ISO 8601 with offset> }`, where `<producer>`
   is the tool running you, in the form `<tool>/<model-id>#scientific-validator`. Never propose an entry for a page
@@ -54,6 +57,7 @@ the topic's folder roles and the topic's validation checks, and follow section 2
   - [mismatch] ... -> source location
   - [unverifiable] ...
 
+- writing (suggestions, 4.12): none / ...
 - files read by the author (from the analysis): no other paper's page: yes / no (name it) / list not given
 - proposed metadata:
   verified += { by: <producer>/<model-id>#scientific-validator, at: <ISO 8601 with offset> }

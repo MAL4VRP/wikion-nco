@@ -38,6 +38,7 @@ Markdown file of `core/` has a row, and `tests/test_boundary.py` that no file of
 | Name used in `core/` | File |
 |---|---|
 | the topic's structure | [`nco/rules/wiki-structure.md`](nco/rules/wiki-structure.md) |
+| the topic's known abbreviations | [`nco/known_abbreviations.yaml`](nco/known_abbreviations.yaml) |
 | the topic's folder roles | [`nco/rules/wiki-folders.md`](nco/rules/wiki-folders.md) |
 | the topic's checklist | [`nco/rules/verification-checklist.md`](nco/rules/verification-checklist.md) |
 | the topic's scope rules | [`nco/workflows/paper-steps.md`](nco/workflows/paper-steps.md#scope) |

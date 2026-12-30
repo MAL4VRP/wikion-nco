@@ -1,0 +1,15 @@
+# Abbreviations a paper page may use without spelling them out (4.12 of core/rules/wiki-structure.md): the problems this
+# wiki has pages for and general terms every reader of it knows, with a few names written in capitals that many pages use.
+# The name of a method is not an abbreviation and is not listed. core/tools/check_writing.py reads this file; `ABBREVIATION: long form`, in alphabetical order.
+CPU: central processing unit
+CVRP: capacitated vehicle routing problem
+GPU: graphics processing unit
+MIT: the MIT licence
+OP: orienteering problem
+OR: operations research (OR-Tools)
+PDF: portable document format
+README: the file that introduces a repository
+REINFORCE: the policy-gradient algorithm of that name
+RL: reinforcement learning
+TSP: travelling salesman problem
+VRP: vehicle routing problem

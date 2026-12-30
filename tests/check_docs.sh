@@ -34,5 +34,6 @@ run check_trust
 run check_links
 run check_tables
 run check_math
+run check_writing
 summary
 exit $fail

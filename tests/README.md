@@ -160,6 +160,11 @@ fails. It checks:
   paper).
 - **Removal of a paper, review or benchmark** (`nco/tools/remove_paper.py`, tested in `nco/tests/test_remove_paper.py`, which runs it on a
   clone of the repository): what it takes out, and that every refusal comes before any change.
+- **Writing of paper pages** (`core/tools/check_writing.py`, tested in `tests/tools/test_check_writing.py`; run by
+  `tests/check_docs.sh`): 4.12 of `core/rules/wiki-structure.md`, on a paper page whose `generated.at` is not earlier than the
+  rule. Fails when the first `##` section is not `## Summary`, or it is empty or over 200 words. Notes, without failing, an
+  abbreviation used twice or more that is never spelled out and is not in `nco/known_abbreviations.yaml`. Not checked: one
+  name for one concept, one place for one subject, the sentence before a table, and whether the summary is right.
 - **Shared pages** (`nco/tools/check_shared_pages.py`, tested in `nco/tests/test_check_shared_pages.py`, which also runs it
   on the repository): the checks of 4.10 of `nco/rules/wiki-structure.md` that a program can make, on a problem, role or
   block page whose `generated.at` is not earlier than the merge of rule 1.28 (or on the pages named). The `##` headings and
