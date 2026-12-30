@@ -64,10 +64,11 @@ sources:
     resource: https://arxiv.org/abs/2606.10431v1
     title: "Vision-Assisted Foundation Model for Solving Multi-Task Vehicle Routing Problems (Gui et al.)"
     listed: true
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T00:55:57+00:00 }
+generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-30T02:07:24+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T00:56:21+00:00 }
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-19T14:24:26+00:00 }
+  - { by: claude-code/claude-sonnet-5-5#scientific-validator, at: 2026-12-30T02:14:48+00:00 }
 ---
 
 # Context node
@@ -79,6 +80,7 @@ A sequential decoder builds a solution one decision at a time. The context node 
 **What goes into it.** The context vector is built by concatenating some of these pieces; which pieces appear depends on the problem and on the decoder.
 
 - A summary of the instance: the mean of the node embeddings, $\bar h = \frac{1}{n}\sum_{i=1}^{n} h_i$, where $h_i \in \mathbb{R}^{d}$ is the embedding of node $i$ and $n$ is the number of nodes.
+- Summaries of groups of nodes: several vectors, each built from a weighted sum of the node embeddings with weights computed by attention; the vectors may be updated as nodes are chosen (see [soft clustering](soft-clustering.md)).
 - The embedding of the node chosen at the previous step, $h_{\pi_{t-1}}$, where $\pi_s$ is the node chosen at step $s$.
 - The embedding of the node chosen at the first step, $h_{\pi_1}$.
 - Dynamic features of the state: for a routing problem, for example, the remaining capacity of the vehicle, the current time, the length of the route so far, or whether the route is open.
@@ -103,6 +105,7 @@ where $[\cdot\,;\cdot]$ is concatenation, $v^{\mathrm{last}}, v^{\mathrm{first}}
 
 - The graph summary and the first node may be left out, and the dynamic features may be added or left out.
 - The concatenation may go through a linear map before use, or it may feed the query projection directly. For a single matrix $W = [\,W_x\ \ W_y\,]$ split to match the parts of the concatenation, $W\,[\,x;\ y\,] = W_x x + W_y y$, so one projection of the concatenation equals the sum of one projection per part.
+- A piece may be added to the projected concatenation instead of being part of it, for example the embedding of the first node.
 - When several solutions are built in parallel, each has its own context vector.
 - When each step decides for an entity other than the last visited node (for example a machine to which a job is assigned), the context may be built from the embedding of that entity.
 
@@ -123,7 +126,7 @@ where $l$ runs over all candidate nodes and $e^{-\infty} = 0$; the weights $p_{t
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1), [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2), [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2), [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4), [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2), [`TOPFormer_Fuertes_2025`](../../papers/TOPFormer_Fuertes_2025.md), [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1).
+Text last checked 2026-12-30 by an AI agent.
 <!-- generated:end text-check -->
 
 <!-- generated:begin used-block-context-node -->
