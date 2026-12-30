@@ -1137,6 +1137,78 @@
   checked:
     by: claude-code/claude-sonnet-5-5#second-agent
     at: '2026-12-12T20:38:43+00:00'
+- key: SHIELD_Goh_2025
+  title: 'SHIELD: Multi-task Multi-distribution Vehicle Routing Solver with Sparsity and Hierarchy (Goh et al.)'
+  year: 2025
+  source: https://arxiv.org/abs/2506.08424v2
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    problems:
+    - mtvrp
+    - cvrp
+    variants:
+    - CVRP
+    - OVRP
+    - VRPB
+    - VRPL
+    - VRPTW
+    - OVRPTW
+    - OVRPB
+    - OVRPL
+    - VRPBL
+    - VRPBTW
+    - VRPLTW
+    - OVRPBL
+    - OVRPBTW
+    - OVRPLTW
+    - VRPBLTW
+    - OVRPBLTW
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: multi-problem
+    training:
+      paradigm:
+      - rl
+      rl:
+      - reinforce
+      baseline:
+      - not-stated
+    inference:
+    - augmentation
+    components:
+      embedding:
+      - not-stated
+      encoder:
+      - self-attention
+      - mixture-of-experts
+      decoder:
+      - context-node
+      - glimpse
+      - mixture-of-depths
+      - soft-clustering
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    mtvrp: Section 2, Section 3.1 and Appendix B
+    cvrp: Section 2 and Appendix P
+  checked:
+    by: claude-code/claude-sonnet-5-5#scientific-validator
+    at: '2026-12-30T01:20:49+00:00'
 - key: Transformer_Vaswani_2017
   title: Attention Is All You Need (Vaswani et al.)
   year: 2017
