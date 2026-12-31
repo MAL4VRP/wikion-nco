@@ -652,6 +652,61 @@
   checked:
     by: claude-code/claude-sonnet-5-5#second-agent
     at: '2026-12-19T23:13:25+00:00'
+- key: PO_Pan_2025
+  title: Preference Optimization for Combinatorial Optimization Problems (Pan et al.)
+  year: 2025
+  source: https://arxiv.org/abs/2505.08735v1
+  facets:
+    scope: neuro-co
+    domains:
+    - routing
+    - scheduling
+    problems:
+    - tsp
+    - cvrp
+    - ffsp
+    geometry:
+    - euclidean
+    agents:
+    - single
+    solver:
+      role:
+      - construct
+      learner: task-model
+      generation: autoregressive
+      composition: standalone
+      learned_output:
+      - node-or-edge-choice
+      generality: single-problem
+    training:
+      paradigm:
+      - rl
+      - self-improvement
+      baseline:
+      - none
+      si:
+      - search
+    inference:
+    - augmentation
+    components:
+      embedding:
+      - feed-forward
+      encoder:
+      - self-attention
+      decoder:
+      - context-node
+      decision-head:
+      - dot-product-pointer
+      - tanh-clipping
+      feasibility:
+      - mask
+  described_in:
+    tsp: Section 4 and Appendix A.1
+    cvrp: Section 4 and Appendix A.2
+    ffsp: Section 4 and Appendix A.4
+  checked:
+    by: claude-code/claude-sonnet-5-5#scientific-validator
+    at: '2026-12-31T21:19:38+00:00'
 - key: PtrNetRL_Bello_2017
   title: Neural Combinatorial Optimization with Reinforcement Learning (Bello et al.)
   year: 2017
