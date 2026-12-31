@@ -1,7 +1,7 @@
 ---
 type: training
 title: Reinforcement learning
-description: RL training of neural routing solvers — algorithm (REINFORCE, A3C, PPO), baseline (critic, exponential, greedy rollout, shared), reward, optimizer and budget.
+description: RL training of neural routing solvers — algorithm (REINFORCE, A3C, PPO, preference optimization), baseline (critic, exponential, greedy rollout, shared), reward, optimizer and budget.
 section: training-inference
 tags: [training, rl, train/rl]
 sources:
@@ -11,9 +11,10 @@ sources:
   - id: TOPFormer_Fuertes_2025
     resource: ../papers/TOPFormer_Fuertes_2025.md
     title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-13T02:10:04+00:00 }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-30T20:32:28+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:10:48+00:00 }
+  - { by: claude-code/claude-opus-5-6#scientific-validator, at: 2026-12-30T20:37:49+00:00 }
 ---
 
 # Reinforcement learning
@@ -40,6 +41,7 @@ overview for the tag vocabulary.
 | REINFORCE | Algorithm | Monte Carlo policy gradient: sample complete solutions and weight the gradient of their log-probability by the cost minus a baseline. |
 | A3C | Algorithm | Asynchronous advantage actor-critic: a policy (actor) and a value network (critic) are trained together, the critic's estimate gives the advantage, and several workers update shared parameters asynchronously. |
 | PPO | Algorithm | Proximal policy optimization: a policy-gradient method that limits, by a clipped objective, how far one update moves the policy from the policy that produced the samples. |
+| Preference optimization | Algorithm | Sample several solutions of an instance, compare them in pairs by cost, and train the policy to raise the probability of the better one of each pair relative to the other. A preference model gives the probability that one solution is preferred, from the difference of the two log-probabilities under the policy. Only the order of the costs is used, not their size, and there is no baseline. |
 | Exponential | Baseline | An exponential moving average of the costs seen during training; it does not depend on the instance. |
 | Critic | Baseline | A value network, trained alongside the policy, that predicts the expected cost of the instance. |
 | Greedy rollout | Baseline | The cost of the solution that a frozen copy of the model (its best version so far) builds greedily on the same instance; samples that beat it are made more likely. |
