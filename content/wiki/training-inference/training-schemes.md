@@ -11,10 +11,11 @@ sources:
   - id: TOPFormer_Fuertes_2025
     resource: ../papers/TOPFormer_Fuertes_2025.md
     title: "TOP-Former: A Multi-Agent Transformer Approach for the Team Orienteering Problem (Fuertes et al., 2025)"
-generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-30T00:28:52+00:00 }
+generated: { by: claude-code/claude-opus-5-6, at: 2026-12-30T20:32:28+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-13T02:10:46+00:00 }
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-30T00:36:26+00:00 }
+  - { by: claude-code/claude-opus-5-6#scientific-validator, at: 2026-12-30T20:37:49+00:00 }
 ---
 
 # Training schemes
@@ -36,7 +37,7 @@ They go in the paper page's frontmatter, next to the paradigm tag.
 | Axis | Tags | Meaning |
 |---|---|---|
 | SL — where targets come from | `sl/exact-solver`, `sl/heuristic-solver`, `sl/reference-data` | Optimal solutions (e.g. Held–Karp, Concorde, Gurobi); approximate/heuristic solutions; human-made reference outputs (non-routing) |
-| RL — algorithm | `rl/reinforce`, `rl/a3c`, `rl/ppo`, `rl/dqn` | Monte-Carlo policy gradient with a baseline; asynchronous advantage actor-critic; proximal policy optimization; Q-learning with a neural network, experience replay and a target network (value-based, off-policy) |
+| RL — algorithm | `rl/reinforce`, `rl/a3c`, `rl/ppo`, `rl/dqn`, `rl/preference-optimization` | Monte-Carlo policy gradient with a baseline; asynchronous advantage actor-critic; proximal policy optimization; Q-learning with a neural network, experience replay and a target network (value-based, off-policy); training on which of two sampled solutions is better, not on by how much |
 | RL — baseline (variance reduction for REINFORCE) | `baseline/none`, `baseline/exponential`, `baseline/critic`, `baseline/greedy-rollout`, `baseline/shared`, `baseline/not-stated` | none; exponential moving average of costs; learned value network; cost of a greedy rollout of a (frozen) policy; mean over several rollouts of the same instance; the paper uses RL and does not say which baseline (stands alone) |
 | Self-improvement — target generation | `si/sampling`, `si/search` | Best of the model's own samples; solutions improved by a search procedure |
 
