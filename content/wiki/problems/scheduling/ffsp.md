@@ -13,6 +13,10 @@ sources:
     resource: https://arxiv.org/abs/2510.12273v1
     title: "Multi-Action Self-Improvement for Neural Combinatorial Optimization (Luttmann and Xie)"
     listed: true
+  - id: PO_Pan_2025
+    resource: https://arxiv.org/abs/2505.08735v1
+    title: "Preference Optimization for Combinatorial Optimization Problems (Pan et al.)"
+    listed: true
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-19T14:38:17+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-12T21:56:19+00:00 }
@@ -73,7 +77,7 @@ This list names kinds of instances only and is not exhaustive.
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2).
+Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1), [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2), [`PO_Pan_2025`](https://arxiv.org/abs/2505.08735v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin described-problem-ffsp -->
@@ -81,8 +85,9 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MA
 |---|---|
 | [`MatNet_Kwon_2021`](https://arxiv.org/abs/2106.11113v2) | Section 5 and Appendix G |
 | [`MACSIM_Luttmann_2025`](https://arxiv.org/abs/2510.12273v1) | Section 5.1 and Appendix C.2 |
+| [`PO_Pan_2025`](https://arxiv.org/abs/2505.08735v1) | Section 4 and Appendix A.4 |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end described-problem-ffsp -->
 
 <!-- generated:begin problem-ffsp -->

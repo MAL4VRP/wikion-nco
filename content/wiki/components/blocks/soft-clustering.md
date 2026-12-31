@@ -67,5 +67,5 @@ Text last checked 2026-12-30 by an AI agent.
 |---|
 | [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end used-block-soft-clustering -->

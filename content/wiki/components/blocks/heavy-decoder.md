@@ -55,5 +55,5 @@ Text last checked 2026-12-30 by an AI agent.
 |---|
 | [`HeavyDecoder_Luo_2023`](https://arxiv.org/abs/2310.07985v2) |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end used-block-heavy-decoder -->

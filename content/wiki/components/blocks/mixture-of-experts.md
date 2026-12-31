@@ -76,5 +76,5 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`MV
 | [`SHIELD_Goh_2025`](https://arxiv.org/abs/2506.08424v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end used-block-mixture-of-experts -->

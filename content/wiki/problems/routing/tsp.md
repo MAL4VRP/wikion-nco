@@ -37,6 +37,10 @@ sources:
     resource: https://arxiv.org/abs/2308.14104v3
     title: "Towards Generalizable Neural Solvers for Vehicle Routing Problems via Ensemble with Transferrable Local Policy (Gao et al.)"
     listed: true
+  - id: PO_Pan_2025
+    resource: https://arxiv.org/abs/2505.08735v1
+    title: "Preference Optimization for Combinatorial Optimization Problems (Pan et al.)"
+    listed: true
 generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-19T14:38:17+00:00 }
 verified:
   - { by: claude-code/claude-fable-5-2#scientific-validator, at: 2026-12-12T21:32:10+00:00 }
@@ -99,7 +103,7 @@ size and no number of instances.
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`PtrNet_Vinyals_2015`](https://arxiv.org/abs/1506.03134v2).
+Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3), [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3), [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3), [`PO_Pan_2025`](https://arxiv.org/abs/2505.08735v1), [`PtrNetRL_Bello_2017`](https://arxiv.org/abs/1611.09940v3), [`PtrNet_Vinyals_2015`](https://arxiv.org/abs/1506.03134v2).
 <!-- generated:end text-check -->
 
 <!-- generated:begin described-problem-tsp -->
@@ -113,8 +117,9 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM
 | [`POMO_Kwon_2020`](https://arxiv.org/abs/2010.16011v3) | Section 5.1 and Appendix B.1 |
 | [`HeavyDecoder_Luo_2023`](https://arxiv.org/abs/2310.07985v2) | Appendix C.1 |
 | [`ELG_Gao_2024`](https://arxiv.org/abs/2308.14104v3) | Section 2.1 |
+| [`PO_Pan_2025`](https://arxiv.org/abs/2505.08735v1) | Section 4 and Appendix A.1 |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end described-problem-tsp -->
 
 <!-- generated:begin problem-tsp -->

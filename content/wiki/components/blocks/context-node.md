@@ -36,6 +36,10 @@ sources:
     resource: https://arxiv.org/abs/2507.03300v1
     title: "LRM-1B: Towards Large Routing Model (Li et al.)"
     listed: true
+  - id: PO_Pan_2025
+    resource: https://arxiv.org/abs/2505.08735v1
+    title: "Preference Optimization for Combinatorial Optimization Problems (Pan et al.)"
+    listed: true
   - id: RRNCO_Son_2025
     resource: https://arxiv.org/abs/2503.16159v2
     title: "RRNCO: Towards Real-World Routing with Neural Combinatorial Optimization (Son et al.)"
@@ -126,7 +130,7 @@ where $l$ runs over all candidate nodes and $e^{-\infty} = 0$; the weights $p_{t
 ## Papers
 
 <!-- generated:begin text-check -->
-Text last checked 2026-12-30 by an AI agent.
+Text last checked 2026-12-30 by an AI agent. Papers added or changed since: [`PO_Pan_2025`](https://arxiv.org/abs/2505.08735v1).
 <!-- generated:end text-check -->
 
 <!-- generated:begin used-block-context-node -->
@@ -139,6 +143,7 @@ Text last checked 2026-12-30 by an AI agent.
 | [`MTL_Liu_2024`](https://arxiv.org/abs/2402.16891v2) |
 | [`MVMoE_Zhou_2024`](https://arxiv.org/abs/2405.01029v2) |
 | [`LRM_Li_2025`](https://arxiv.org/abs/2507.03300v1) |
+| [`PO_Pan_2025`](https://arxiv.org/abs/2505.08735v1) |
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 | [`ReLD_Huang_2025`](https://arxiv.org/abs/2503.00753v1) |
 | [`RouteFinder_Berto_2025`](https://arxiv.org/abs/2406.15007v4) |
@@ -148,7 +153,7 @@ Text last checked 2026-12-30 by an AI agent.
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end used-block-context-node -->
 
 <!-- generated:begin columns-block-context-node -->

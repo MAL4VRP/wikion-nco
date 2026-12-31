@@ -105,7 +105,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`AM
 |---|---|
 | [`AM_Kool_2019`](https://arxiv.org/abs/1803.08475v3) | Section 5.1 and Appendix D; Section 5.1 and Appendix E; Section 5.1 and Appendix F |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end described-problem-prize-collecting -->
 
 <!-- generated:begin problem-prize-collecting -->

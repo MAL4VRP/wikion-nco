@@ -161,7 +161,7 @@ Text last checked 2026-12-19 by an AI agent. Papers added or changed since: [`LR
 | [`RADAR_Yi_2026`](https://arxiv.org/abs/2603.03388v2) | Section 3, Section 5.2, Appendix A, Appendix B.2 and Appendix C.2 |
 | [`VaFM_Gui_2026`](https://arxiv.org/abs/2606.10431v1) | Section III-A and Section V-A1 |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end described-problem-mtvrp -->
 
 <!-- generated:begin problem-mtvrp -->

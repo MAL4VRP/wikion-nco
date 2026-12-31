@@ -60,5 +60,5 @@ Text last checked 2026-12-30 by an AI agent.
 |---|
 | [`RRNCO_Son_2025`](https://arxiv.org/abs/2503.16159v2) |
 
-Listed from 24 papers (2 with a page, 22 without); not a survey.
+Listed from 25 papers (2 with a page, 23 without); not a survey.
 <!-- generated:end used-block-adaptive-node-embedding -->
