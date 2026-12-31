@@ -21,7 +21,8 @@ Architectures are compared at two levels (`nco/rules/wiki-structure.md`, section
 
 ## Blocks
 
-Pages exist for [additive-pointer](blocks/additive-pointer.md),
+Pages exist for [adaptive-node-embedding](blocks/adaptive-node-embedding.md),
+[additive-pointer](blocks/additive-pointer.md),
 [context-node](blocks/context-node.md),
 [dot-product-pointer](blocks/dot-product-pointer.md),
 [glimpse](blocks/glimpse.md),
@@ -32,6 +33,7 @@ Pages exist for [additive-pointer](blocks/additive-pointer.md),
 [mixed-score-attention](blocks/mixed-score-attention.md),
 [mixture-of-depths](blocks/mixture-of-depths.md),
 [mixture-of-experts](blocks/mixture-of-experts.md),
+[neural-adaptive-bias](blocks/neural-adaptive-bias.md),
 [recurrent-key-attention](blocks/recurrent-key-attention.md),
 [rms-norm](blocks/rms-norm.md),
 [self-attention](blocks/self-attention.md),
