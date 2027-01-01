@@ -12,7 +12,7 @@ import { dataState, ensureData, GENERATE, missingData, STAMP, fingerprint } from
 import { execFileSync, spawn } from 'node:child_process';
 
 const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src/lib/papers.ts'), 'utf8');
-const body = src.slice(src.indexOf('export const tocLabel')).replace('export const tocLabel = (text: string): string =>', 'const tocLabel = (text) =>').replace('let t', 'let t');
+const body = src.slice(src.indexOf('export const tocLabel')).replace('export const tocLabel = (text: string): string =>', 'const tocLabel = (text) =>');
 const tocLabel = new Function(body.replace(/: string/g, '') + '\nreturn tocLabel;')();
 
 test('section link labels: cut before an em dash and a trailing parenthesis, then to 34 characters; short ones are unchanged', () => {
